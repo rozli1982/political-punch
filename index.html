@@ -210,7 +210,7 @@ h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;margin:18px 0 8px;
 <div id="screen" class="hide"></div>
 <div id="toast" class="hide"></div>
 <div id="menu">
-  <button class="hb" id="menu-home" aria-label="Home" style="position:absolute;left:12px;top:12px">◀</button>
+  <button class="hb" id="menu-home" aria-label="Home" style="position:absolute;left:12px;top:12px;z-index:5">◀</button>
   <div class="logo">POLITICAL PUNCH<small>STRESS RELIEF FOR VOTERS</small></div>
   <h2>1 · Pick your target</h2>
   <div class="teams">
@@ -308,7 +308,7 @@ const CHARS={
     koLine:'Arrivederci... #@$%.',taunts:['Andiamo! Come on!','Is that all?','Ma per favore!','You hit like spaghetti!']}
 };
 const LOCKED={
-  R:['Ted Bruise','Mike Fence','Marco Ruby-O','Nikki Hailstorm','J.D. Dance','Bobby Kennedunk'],
+  R:['Marco Ruby-O','Bobby Kennedunk'],
   D:['Gavin Newsflash','A.O. Seesaw','Nancy Pell-Mell'],
   I:['Nigel Garage','Liz Lettuce','Javier Mileón']
 };
@@ -768,7 +768,8 @@ function stepObjects(){
         else if(o.y>FLOOR-6)itemLand(o,o.x,FLOOR-8,false);}
     }else if(o.k==='slipper'){
       if(!o.hit){for(const p of P){if(Math.hypot(p.x-o.x,p.y-o.y)<p.r+26){const cfg=TOOLS.slipper,s=Math.hypot(o.vx,o.vy)||1;
-        impulse(p.x,p.y,o.vx/s*cfg.force,o.vy/s*cfg.force-cfg.up*cfg.force,cfg.spread);react(cfg,p,o.x,o.y,Math.sign(o.vx)||1);o.hit=true;if(RT)itemHit('slipper');o.vx*=-1.15;o.vy=-7;o.g=.05;o.va*=-2;o.boom=1;o.g=.035;o.vx*=.8;FX.push({k:'word',text:'BOOMERANG! TAP TO CATCH!',x:o.x,y:o.y-40,t:0,life:.6,rot:0,col:'#7cf',small:1});break;}}}
+        impulse(p.x,p.y,o.vx/s*cfg.force,o.vy/s*cfg.force-cfg.up*cfg.force,cfg.spread);react(cfg,p,o.x,o.y,Math.sign(o.vx)||1);o.hit=true;if(RT)itemHit('slipper');{const vc=CAM+W/2,d=Math.sign(vc-o.x)||-Math.sign(o.vx)||1;o.vx=d*3.6;}o.vy=-5.5;o.va=(o.va>0?-1:1)*.25;o.boom=1;o.bx=o.x;o.by=o.y;o.bt=G.t;o.g=.085;FX.push({k:'word',text:'BOOMERANG!',x:o.x,y:o.y-40,t:0,life:.6,rot:0,col:'#7cf',small:1});break;}}}
+      if(o.boom&&!o.caught&&(o.x<CAM+40&&o.vx<0||o.x>CAM+W-40&&o.vx>0))o.vx*=-1;
       if(o.y>FLOOR-6){if(!o.hit&&!o.missed){o.missed=1;G.misses=(G.misses||0)+1;if(RT)RT.seq.push('x');}o.y=FLOOR-6;o.vy*=-.3;o.vx*=.7;o.va*=.6;}
     }else if(o.k==='tv'){
       const hw=80,hh=62;
@@ -1108,7 +1109,7 @@ function drawMess(c,hh){if(!G.mess||!G.mess.length)return;const R=RAGE();
 function drawObjects(){
   const c=ctx;
   for(const o of OBJ){
-    c.save();c.translate(o.x,o.y);c.rotate(o.a);
+    c.save();c.translate(o.x,o.y);if(catchable(o)){const pr=50+7*Math.sin(G.t*14);c.save();c.strokeStyle='#7cf';c.lineWidth=5;c.shadowColor='#7cf';c.shadowBlur=14;c.beginPath();c.arc(0,0,pr,0,7);c.stroke();c.restore();if(!SAVE.seen.catch){c.font='900 22px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#0b0816';c.fillStyle='#7cf';c.strokeText('CATCH!',0,-pr-10);c.fillText('CATCH!',0,-pr-10);}}c.rotate(o.a);
     if(o.k==='bill'&&sprOf(CH)){const sx=o.rest?1:Math.abs(Math.cos(G.t*5+o.ph))*.7+.3;c.scale(sx,1);const im=sprOf(CH).bill;c.drawImage(im,-15,-10,30,30*im.height/im.width);}
     else if(o.k==='bill'){const sx=o.rest?1:Math.abs(Math.cos(G.t*5+o.ph))*.7+.3;c.scale(sx,1);c.fillStyle='#8fcf7a';c.strokeStyle='#2f6b2a';c.lineWidth=1.5;rr(c,-14,-7,28,14,2);c.fill();c.stroke();
       c.strokeStyle='#4a8f3c';c.strokeRect(-11,-4.5,22,9);c.fillStyle='#2f6b2a';c.font='900 10px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,.5);}
@@ -1237,10 +1238,11 @@ setInterval(()=>{const n=performance.now();if(n-lastTick>120)tick(n);},50);
 const hitsEl=$('#hits'),comboEl=$('#combo');
 function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/scale+CAM,y:(e.clientY-r.top)/scale};}
 const WIDE_T=2.6;
+function catchable(o){return o.k==='slipper'&&o.boom&&!o.caught&&o.y<FLOOR-20&&G.t-o.bt>.3&&Math.hypot(o.x-o.bx,o.y-o.by)>130;}
 const RECOVERY={slap:.36,punch:.55,kick:.92,bat:1.25,tv:2.9,throw:.5,grab:0};
 function use(w){ac();G.look=w;if(G.over||G.t-G.start<.4)return;
   if(G.wideT>0){G.wideT=0;return;}
-  {const sl=OBJ.find(o=>o.k==='slipper'&&o.boom&&!o.caught&&Math.hypot(o.x-w.x,o.y-w.y)<85);if(sl){sl.caught=1;OBJ=OBJ.filter(o=>o!==sl);if(RT){RT.caught=(RT.caught||0)+1;if(LV&&LV.type==='catch'&&RT.caught>=LV.n)winSoon(400);}SFX.pop();
+  {const sl=OBJ.find(o=>catchable(o)&&Math.hypot(o.x-w.x,o.y-w.y)<85&&Math.hypot(w.x-o.bx,w.y-o.by)>110);if(sl){sl.caught=1;if(!SAVE.seen.catch){SAVE.seen.catch=1;persist();}OBJ=OBJ.filter(o=>o!==sl);if(RT){RT.caught=(RT.caught||0)+1;if(LV&&LV.type==='catch'&&RT.caught>=LV.n)winSoon(400);}SFX.pop();
     FX.push({k:'word',text:'CAUGHT IT!',x:w.x,y:w.y-30,t:0,life:1,rot:-.1,col:'#7cf'});return;}}
   if(tool!=='grab'&&G.t<G.readyAt){SFX.whoosh();return;} // still recovering (carries across weapon switches)
   if(tool!=='grab'){G.cdLen=RECOVERY[tool]||.5;G.readyAt=G.t+G.cdLen;}
@@ -1338,7 +1340,7 @@ function renderChars(){
   Object.values(CHARS).filter(ch=>ch.team===team).forEach(ch=>{
     const b=document.createElement('button');b.className='card'+(CH===ch?' on':'');const cn=document.createElement('canvas');portrait(cn,ch);b.appendChild(cn);
     const t=document.createElement('b');t.textContent=ch.name;b.appendChild(t);b.onclick=()=>{if(CH===ch&&b.classList.contains('on')){$('#go').click();return;}CH=ch;renderChars();};box.appendChild(b);});
-  if(LOCKED[team].length){const r=document.createElement('div');r.className='soonrow';r.style.gridColumn='1/-1';r.innerHTML='<span><b>COMING SOON:</b></span>';LOCKED[team].forEach(n=>{const sp=document.createElement('span');sp.textContent=n;r.appendChild(sp);});box.appendChild(r);}
+  const LK=LOCKED[team].filter(n=>!Object.values(CHARS).some(c=>c.name===n));if(LK.length){const r=document.createElement('div');r.className='soonrow';r.style.gridColumn='1/-1';r.innerHTML='<span><b>COMING SOON:</b></span>';LK.forEach(n=>{const sp=document.createElement('span');sp.textContent=n;r.appendChild(sp);});box.appendChild(r);}
   if(0)LOCKED[team].forEach(n=>{const b=document.createElement('div');b.className='card lock';b.innerHTML='<span class="soon">SOON</span><div class="q">?</div><b></b>';b.onclick=()=>{const q=b.querySelector('.q');q.textContent='Coming soon!';q.style.fontSize='13px';setTimeout(()=>{q.textContent='?';q.style.fontSize='';},1200);};b.querySelector('b').textContent=n;box.appendChild(b);});
   const can=Object.values(CHARS).some(ch=>ch.team===team);$('#go').disabled=!can;$('#go').style.opacity=can?1:.4;$('#go').textContent=can?'FIGHT!':'COMING SOON';
 }
@@ -1443,7 +1445,7 @@ function failText(c){const l=LV;if(!l)return'';const n=needN(l);
 function objHud(){const l=LV;if(!l||!RT)return'';const tl=l.time?Math.max(0,l.time-((RT.endT!=null?RT.endT:G.t)-RT.start)):null,T=tl!=null?' · '+Math.floor(tl/60)+':'+String(Math.ceil(tl%60)%60).padStart(2,'0'):'';
   let tx;switch(l.type){case'smash':tx='Smashed '+G.smashed+'/'+needN(l);break;case'target':{const tg=G.brk.filter(b=>l.targets.includes(b.t));tx=cap(l.targetLabel)+' '+tg.filter(b=>b.broken).length+'/'+tg.length;break;}
     case'combo':tx='Combo '+G.combo+'/'+l.n;break;case'cash':tx='Pearls '+(G.cash||0)+'/'+l.n;break;case'tv':tx='TV hits '+(G.tvHits||0)+'/'+l.n;break;case'hits':tx='Food hits '+(G.itemHits||0)+'/'+l.n;break;
-    case'junk':{const ord=[...document.querySelectorAll('#throwbar button[data-item]')].map(b=>b.dataset.item).filter(i=>l.items.includes(i));tx=(G.t-RT.start).toFixed(1)+' s · '+(G.misses||0)+' miss'+((G.misses||0)===1?'':'es')+' · '+ord.map(i=>(RT.itemSet&&RT.itemSet[i]?'✓':'○')+' '+ITEM_NAME[i]).join(' ');break;}
+    case'junk':{const ord=[...document.querySelectorAll('#throwbar button[data-item]')].map(b=>b.dataset.item).filter(i=>l.items.includes(i));tx=((RT.endT!=null?RT.endT:G.t)-RT.start).toFixed(1)+' s · '+(G.misses||0)+' miss'+((G.misses||0)===1?'':'es')+' · '+ord.map(i=>(RT.itemSet&&RT.itemSet[i]?'✓':'○')+' '+ITEM_NAME[i]).join(' ');break;}
     case'order':{const k=RT.oi||0;tx=k+'/5 · NEXT: '+(k<5?ITEM_NAME[l.seq[k]].toUpperCase():'—');break;}
     case'catch':tx='Caught '+(RT.caught||0)+'/'+l.n;break;case'twofer':tx=RT.double?'Two-for-one! ✓':'Two-for-one 0/1';break;case'gauntlet':tx='Round '+(RT.gi+1)+'/'+l.chars.length+' · K.O.!';break;case'tutorial':tx='';break;default:tx='K.O. them!';}
   const ws=l.stars&&l.stars.find(k=>/^weap/.test(k));if(ws)tx+=(tx?' · ':'')+'Tools '+Math.min(Object.keys(RT.hitW).length,+ws.slice(4))+'/'+ws.slice(4);
@@ -1537,7 +1539,7 @@ function winSoon(ms){if(!RT||RT.done||RT.won)return;RT.won=1;RT.endT=G.t;const r
 function finishRound(kind){if(kind==='timeout'&&RT&&RT.won)return;if(RT&&RT.endT==null)RT.endT=kind==='timeout'&&LV&&LV.time?RT.start+LV.time:G.t;if(!RT||RT.done)return;RT.done=1;G.over=1;G.shown=1;const win=kind!=='timeout';const c=roundCtx(win);
   const SK=LV?LV.stars:(ARENA==='rage'?['done','smash10','smash19']:['done','time45','weap4']);const goals=SK.map(k=>[STAR[k].l(c),win&&STAR[k].t(c)]);
   const pbKey=LV?LV.id:CID()+'|'+ARENA;SAVE.pb=SAVE.pb||{};SAVE.bonus=SAVE.bonus||{};c.pbPrev=SAVE.pb[pbKey]||0;const bz=bonusOn(LV);let bonusNew=false;
-  if(bz){const ok=win&&BONUS[bz].t(c);const bl=bz==='pb'?(c.pbPrev?'Bonus: beat '+c.pbPrev.toFixed(1)+' s':'Bonus: set a best time, then beat it'):BONUS[bz].l;goals.push(['🏅 '+bl+(SAVE.bonus[LV.id]?' ✓':''),ok]);if(ok&&!SAVE.bonus[LV.id]){SAVE.bonus[LV.id]=1;bonusNew=true;}}
+  if(bz){const ok=win&&BONUS[bz].t(c);const bl=bz==='pb'?(c.pbPrev?'Bonus: beat '+c.pbPrev.toFixed(1)+' s':'Bonus: set a best time, then beat it'):BONUS[bz].l;goals.push(['🏅 '+bl+(SAVE.bonus[LV.id]&&!ok?' (Medal earned)':''),ok]);if(ok&&!SAVE.bonus[LV.id]){SAVE.bonus[LV.id]=1;bonusNew=true;}}
   let pbNew=false;if(win&&MODE!=='daily'&&MODE!=='tutorial'&&(!c.pbPrev||c.time<c.pbPrev)){pbNew=!!c.pbPrev;SAVE.pb[pbKey]=+c.time.toFixed(1);}c.pbNew=pbNew;c.bonusNew=bonusNew;c.bz=bz;
   const starsBefore=totalStars();const stars=goals.slice(0,3).filter(g=>g[1]).length;
   // save progress
@@ -1604,7 +1606,7 @@ function showNews(kind,c,goals,stars,pay){const win=kind!=='timeout',[h,sub]=hea
    <div class="rstats">${[['Hits',c.hits],['Best combo','x'+c.best],['Time',fmtT(c.time)]].concat(c.n?[['Smashed',c.smashed+'/'+c.n]]:[]).map(r=>`<div><b>${r[1]}</b><span>${r[0]}</span></div>`).join('')}</div>
    <div class="ledger">${pay.led.map(x=>`<div><span>${x[0]}</span><b>${x[1]?'+'+x[1]:'—'}</b></div>`).join('')}<div class="tot"><span>VOTES</span><b>${pay.open} → ${pay.close}</b></div></div>
    <div class="tnext"></div></div>
-   <div class="rbtns">${REC.mime&&MODE!=='tutorial'?`<button id="r-replay" class="${REC.url?'':'wait'}" ${REC.url?'':'disabled'}>▶ REPLAY</button>`:''}<button id="r-share">${IC('icon_share','📤','bic')} SHARE</button><button id="again">${IC('icon_retry','','bic')} ${!win?'RETRY NOW':pbv&&goals.slice(0,3).every(g=>g[1])?'BEAT '+pbv.toFixed(1)+' s':'PLAY AGAIN'}</button>${lvMode&&MODE!=='junk'?'<button id="r-goals">REVIEW GOALS</button>':''}${MODE==='junk'?'<button id="r-target">CHANGE TARGET</button>':''}${nextLv&&win?`<button id="r-next">${IC('icon_next','','bic')} NEXT</button>`:''}<button id="newt">${MODE==='quick'?'NEW TARGET':MODE==='campaign'?IC('icon_map','','bic')+' MAP':IC('icon_home','','bic')+' MENU'}</button></div></div>`;
+   <div class="rbtns">${REC.mime&&MODE!=='tutorial'?`<button id="r-replay" class="${REC.url?'':'wait'}" ${REC.url?'':'disabled'}>▶ WATCH REPLAY</button>`:''}<button id="r-share">${IC('icon_share','📤','bic')} SHARE</button><button id="again">${IC('icon_retry','','bic')} ${!win?'RETRY NOW':pbv&&goals.slice(0,3).every(g=>g[1])?'BEAT '+pbv.toFixed(1)+' s':'PLAY AGAIN'}</button>${lvMode&&MODE!=='junk'?'<button id="r-goals">REVIEW GOALS</button>':''}${MODE==='junk'?'<button id="r-target">CHANGE TARGET</button>':''}${nextLv&&win?`<button id="r-next">${IC('icon_next','','bic')} NEXT</button>`:''}<button id="newt">${MODE==='quick'?'NEW TARGET':MODE==='campaign'?IC('icon_map','','bic')+' MAP':MODE==='daily'?'DAILY MISSIONS':IC('icon_home','','bic')+' MENU'}</button></div></div>`;
   el.querySelector('.hl').textContent=h;el.querySelector('.sb').textContent=sub;el.querySelector('.tnext').textContent=tryNext(c,win,goals);if(fail)el.querySelector('.fail').textContent=fail;
   $('#again').onclick=()=>startRound(RT.cfg);
   if($('#r-goals'))$('#r-goals').onclick=()=>launch(RT.cfg);
@@ -1703,7 +1705,7 @@ const SCREENS={
   setTimeout(()=>{const sc=$('#screen');if(MAPSCROLL!=null){sc.scrollTop=MAPSCROLL;return;}const cur=body.querySelector('.node.cur')||[...body.querySelectorAll('.node:not(.lock)')].pop();if(cur){sc.scrollTop=Math.max(0,cur.getBoundingClientRect().top+sc.scrollTop-sc.clientHeight*.6);}},30);},
  daily(body){const d=dailyState(),ms=dailyMissions();
   const stk=SAVE.daily.streak||0,nb=100+20*Math.min(d.last===today()?stk-1:stk,5);body.innerHTML=`<p class="hint2">Same 3 missions for every player today. Finish all three for <b>+${nb}</b>. Streak: ${stk} 🔥 — come back tomorrow to grow it (up to +200).</p>`+ms.map((m,i)=>{const done=d.done.includes(m.id);
-   return `<div class="dm${done?' done':''}"><span class="cp" data-c="${m.char}"></span><div><b>${m.name}</b><small>${m.desc} · vs ${CHARS[m.char].name} · ${ARENAS.find(a=>a.id===m.arena).name}</small><em>${done?'✓ DONE · +60 claimed':'Reward: +60 VOTES'}</em></div><button data-d="${i}">${done?'REPLAY':'PLAY'}</button></div>`;}).join('');
+   return `<div class="dm${done?' done':''}"><span class="cp" data-c="${m.char}"></span><div><b>${m.name}</b><small>${m.desc} · vs ${CHARS[m.char].name} · ${ARENAS.find(a=>a.id===m.arena).name}</small><em>${done?'✓ DONE · +60 claimed':'Reward: +60 VOTES'}</em></div><button data-d="${i}">${done?'PLAY AGAIN':'PLAY'}</button></div>`;}).join('');
   body.querySelectorAll('.cp').forEach(s=>s.appendChild(miniPortrait(s.dataset.c)));body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.d];launch({mode:'daily',lv:m,char:m.char,arena:m.arena});});},
  trophies(body){const t=SAVE.totals;let html=`<div class="tstats"><div><b>${totalStars()}</b><span>Stars</span></div><div><b>${t.kos}</b><span>K.O.s</span></div><div><b>${t.smashed}</b><span>Things smashed</span></div><div><b>${t.wrecks}</b><span>Rooms wrecked</span></div></div><h3>Badges</h3><div class="badges">`;
   const BIMG={first:'badge_breaking',taxpayer:'badge_taxpayer',wrecker:'icon_rageroom',budget:'badge_budget',food:'badge_foodfight',nocomment:'badge_nocomment',bipartisan:'badge_bipartisan',worldtour:'badge_worldtour',combo:'badge_combo',streak:'badge_streak',spender:'icon_shop',executive:'badge_executive'};
@@ -1728,7 +1730,7 @@ function briefing(l,go,mode){const el=$('#pause'),o=objText(l),first=!SAVE.seen.
   el.innerHTML=`<div class="rcard brief2">${(l.type==='target'||l.type==='junk')&&KI('campaign_target')?`<img src="${KI('campaign_target')}" alt="" style="height:54px">`:''}<div class="rko" style="font-size:30px">${l.name.toUpperCase()}</div><p class="brief"></p>
     <div class="bgrid"><div><b>GOAL</b><span class="bg1"></span></div><div><b>TOOLS</b><span class="bg2"></span></div><div><b>TIME</b><span class="bg3"></span></div><div><b>IF YOU FAIL</b><span class="bg4"></span></div></div>
     ${l.stars&&l.stars.length?`<div class="rhint"><b style="font-size:12px">STARS</b>${l.stars.map(k=>`<span>☆ ${STAR[k].l({weap:0,items:0,smashed:0,n:19,best:0,misses:0,cams:0}).replace(/\s*\([^)]*\)$/,'')}</span>`).join('')}</div>`:''}
-    ${bz?`<div class="bonusrow">🏅 BONUS RULE: ${BONUS[bz].l.replace('Bonus: ','')}${SAVE.bonus[l.id]?' ✓':''}</div>`:''}${pb?`<p class="explain">Your best: <b>${pb.toFixed(1)} s</b></p>`:''}${wk?`<p class="explain">Weak spot: <b>${TOOL_NAME[wk]}</b> does 1.5× damage${l.allow&&!l.allow.includes(wk)?' (not allowed here)':''}.</p>`:''}
+    ${bz?`<div class="bonusrow">🏅 BONUS RULE: ${BONUS[bz].l.replace('Bonus: ','')}${SAVE.bonus[l.id]?' · Medal earned':''}</div>`:''}${pb?`<p class="explain">Your best: <b>${pb.toFixed(1)} s</b></p>`:''}${wk?`<p class="explain">Weak spot: <b>${TOOL_NAME[wk]}</b> does 1.5× damage${l.allow&&!l.allow.includes(wk)?' (not allowed here)':''}.</p>`:''}
     ${first?`<p class="explain"><b>EGO</b> is their health this round.${mode==='campaign'?' <b>APPROVAL</b> drops 20% for every mission you clear.':''} <b>VOTES</b> are your currency for the Shop.</p>`:''}
     <div class="pbtns"><button id="b-go">START</button><button id="b-no">BACK</button></div></div>`;
   el.querySelector('.brief').textContent=l.desc;el.querySelector('.bg1').textContent=o.goal;el.querySelector('.bg2').textContent=o.tools;el.querySelector('.bg3').textContent=o.time;el.querySelector('.bg4').textContent=o.fail;
