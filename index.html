@@ -1537,7 +1537,7 @@ function onKO(){G.koReal=1;if(RT&&!RT.done&&!(LV&&LV.koNoEnd)&&!(LV&&LV.type==='
   finishRound('ko');}
 function winSoon(ms){if(!RT||RT.done||RT.won)return;RT.won=1;RT.endT=G.t;const r=RT;setTimeout(()=>{if(RT===r)finishRound('win');},ms);}
 function finishRound(kind){if(kind==='timeout'&&RT&&RT.won)return;if(RT&&RT.endT==null)RT.endT=kind==='timeout'&&LV&&LV.time?RT.start+LV.time:G.t;if(!RT||RT.done)return;RT.done=1;G.over=1;G.shown=1;const win=kind!=='timeout';const c=roundCtx(win);
-  const SK=LV?LV.stars:(ARENA==='rage'?['done','smash10','smash19']:['done','time45','weap4']);const goals=SK.map(k=>[STAR[k].l(c),win&&STAR[k].t(c)]);
+  const SK=LV?(LV.stars||['done']):(ARENA==='rage'?['done','smash10','smash19']:['done','time45','weap4']);const goals=SK.map(k=>[STAR[k].l(c),win&&STAR[k].t(c)]);
   const pbKey=LV?LV.id:CID()+'|'+ARENA;SAVE.pb=SAVE.pb||{};SAVE.bonus=SAVE.bonus||{};c.pbPrev=SAVE.pb[pbKey]||0;const bz=bonusOn(LV);let bonusNew=false;
   if(bz){const ok=win&&BONUS[bz].t(c);const bl=bz==='pb'?(c.pbPrev?'Bonus: beat '+c.pbPrev.toFixed(1)+' s':'Bonus: set a best time, then beat it'):BONUS[bz].l;goals.push(['🏅 '+bl+(SAVE.bonus[LV.id]&&!ok?' (Medal earned)':''),ok]);if(ok&&!SAVE.bonus[LV.id]){SAVE.bonus[LV.id]=1;bonusNew=true;}}
   let pbNew=false;if(win&&MODE!=='daily'&&MODE!=='tutorial'&&(!c.pbPrev||c.time<c.pbPrev)){pbNew=!!c.pbPrev;SAVE.pb[pbKey]=+c.time.toFixed(1);}c.pbNew=pbNew;c.bonusNew=bonusNew;c.bz=bz;
