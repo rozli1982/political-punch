@@ -1348,7 +1348,7 @@ function drawSpeech(){
 function drawHint(){if(G.hint<=0||G.speech)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-23e';
+const BUILD='2026-12-23f';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -2053,7 +2053,7 @@ function renderHome(){const d=dailyState(),left=3-d.done.length;
    <button class="tile" data-go="trophies">${IC('icon_trophies','')}<div><b>TROPHIES</b><span>Records & badges</span></div></button>
    <button class="tile" data-go="shop">${IC('icon_shop','')}<div><b>SHOP</b><span>Spend your VOTES</span></div></button>
    <button class="tile" data-go="settings">${IC('icon_settings','')}<div><b>SETTINGS</b><span>Sound, vibration</span></div></button></div>
-   <div class="note">Parody &amp; satire · not affiliated with any real person or party</div></div>`;
+   <div class="note">Parody &amp; satire · not affiliated with any real person or party<br><span style="opacity:.6">Test build ${BUILD}</span></div></div>`;
   $('#home').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();const g=b.dataset.go;if(g==='quick'){MODE='quick';LV=null;$('#home').classList.add('hide');openMenu();}
     else if(g==='rage'){MODE='rage';$('#home').classList.add('hide');openMenu('rage');}else if(g==='junk'){launch({mode:'junk',lv:JUNK_LV});}else if(g==='first'){const l=CAMPAIGN[0].levels[0];launch({mode:'campaign',lv:l,char:CAMPAIGN[0].id});}else openScreen(g);});}
 function openScreen(name){playing=false;['#home','#menu','#result','#pause'].forEach(s=>$(s).classList.add('hide'));const el=$('#screen');
