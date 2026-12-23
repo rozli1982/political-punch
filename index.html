@@ -1348,7 +1348,7 @@ function drawSpeech(){
 function drawHint(){if(G.hint<=0||G.speech)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-23d';
+const BUILD='2026-12-23e';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -2121,7 +2121,7 @@ const PAUSE_HTML=$('#pause').innerHTML;
 function restorePause(){$('#pause').innerHTML=PAUSE_HTML;bindPause();}
 
 $('#menu-home').onclick=()=>{$('#menu').classList.add('hide');goHome();};
-resize();build();goHome();{const fr=chalFromHash();if(pilotFromHash()){logEv('pilot_open',{from:'link'});setTimeout(startPilot,0);}else if(fr)setTimeout(()=>openChalIntro(fr),0);else{if(fr===null)toast('This challenge link looks broken.');if(!SAVE.tut)setTimeout(startTutorial,300);}}
+resize();build();goHome();{const fr=chalFromHash();if(pilotFromHash()){logEv('pilot_open',{from:'link'});setTimeout(startPilot,0);}else if(fr)setTimeout(()=>openChalIntro(fr),0);else{if(fr===null)toast('This challenge link looks broken.');}}
 if(location.hash==='#capitol') $('#go').click();
 window.PP={JUNK_LV,TUT_LV,DAILY_POOL,BONUS,bonusOf,get FLOOR(){return FLOOR},get CAM(){return CAM},start:startRound,CAMPAIGN,FINALE,RAGE_LV,get LV(){return LV},get RT(){return RT},SAVE,dailyMissions,finishRound,get W(){return W},G,get B(){return B},get P(){return P},get OBJ(){return OBJ},use,setTool:t=>{tool=t;},step,build,
   pick:(id,ar)=>{MODE='quick';CH=CHARS[id];ARENA=ar;$('#go').disabled=false;$('#go').click();}};
