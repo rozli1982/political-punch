@@ -1090,7 +1090,7 @@ function drawBodyRig(I,R){
     c.save();c.translate(ch.C.x,ch.C.y);c.rotate(Math.atan2(ch.d2.y,ch.d2.x)-Math.PI/2);c.scale((mir?-1:1)*s/k,s/k);
     c.drawImage(im,-(o[2]-o[0])*k,-(o[3]+46-o[1])*k);c.restore();};
   const normal=st.mode==='normal';
-  let hb=normal?'fist':'open';if(CH.gag==='icecream'&&G.has.cone&&I.rig_hand_cone)hb='cone';else if(st.taunt){hb=I.rig_hand_sig?'sig':'point';}
+  const rest=I.rig_hand_relaxed&&I.rig_hand_relaxed.naturalWidth?'relaxed':'fist';let hb=normal?rest:'open';if(CH.gag==='icecream'&&G.has.cone&&I.rig_hand_cone)hb='cone';else if(st.taunt){hb=I.rig_hand_sig?'sig':'point';}
   limbD('leg_back','hipB','knB','anB',LB);limbD('leg_front','hipF','knF','anF',LF);
   handD(hb,AB,1);limbD('arm_back','shB','elB','wrB',AB);
   // torso
@@ -1099,7 +1099,7 @@ function drawBodyRig(I,R){
   // head
   const H=pickHead(I,st),HWV=HW(),ha=headAng(),hs=HWV/H.width,jig=1+.14*G.hurt*Math.sin(G.hurt*48),hh=H.height*hs,bob=G.ctrl>.5?Math.sin(G.t*2.4)*1.5:0;
   c.save();c.translate(N.x,N.y+bob);c.rotate(ha);c.scale(jig,2-jig);c.drawImage(H,-HWV/2,-hh*.9,HWV,hh);drawMess(c,hh);c.restore();
-  handD(normal?'fist':'open',AF,0);limbD('arm_front','shF','elF','wrF',AF);
+  handD(normal?rest:'open',AF,0);limbD('arm_front','shF','elF','wrF',AF);
   c.restore();
   B._rigHand={L:{x:AF.C.x,y:AF.C.y-lift},R:{x:AB.C.x,y:AB.C.y-lift}};
   if(st.mode==='dizzy'||st.mode==='ko'){const Rr=CH.R,hx=B.head.x,hy=B.head.y;for(let i=0;i<3;i++){const a=G.t*4+i*2.09;star(c,hx+Math.cos(a)*Rr*1.1,hy-Rr*1.25+Math.sin(a)*Rr*.25,9,i%2?'#ffd23f':'#fff176');}}
