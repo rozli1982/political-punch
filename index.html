@@ -153,6 +153,9 @@ h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;margin:18px 0 8px;
 .team{flex:1;min-width:0;border:0;border-radius:16px;padding:6px 4px 8px;color:#fff;font-weight:900;font-size:clamp(9px,2.7vw,12px);letter-spacing:-.2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55;overflow:hidden;box-shadow:0 3px 0 #0008}
 .team.on{opacity:1;outline:3px solid #fff}
 .team svg{width:62px;height:52px}
+.team.a{background:linear-gradient(#8a6bff,#4a2fb0)}.all16{font-size:34px;line-height:46px;height:46px;margin-bottom:2px;text-shadow:0 3px 0 #0006}
+#chars.all{grid-template-columns:repeat(4,1fr);gap:6px}#chars.all .card canvas{width:min(72px,18vw);height:min(72px,18vw)}#chars.all .card b{font-size:11px}@media (min-width:700px){#chars.all{grid-template-columns:repeat(8,1fr)}}@media (min-width:900px){#chars.all{grid-template-columns:repeat(6,1fr)}}
+.apr{width:100%;border:0;color:#fff;text-align:left;cursor:pointer;font:inherit;min-height:52px}.apr .go2{background:var(--gold);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:900;font-size:12px;flex:none}
 .team.r{background:linear-gradient(#ff5a5f,#b51f2c)}.team.d{background:linear-gradient(#4f8dff,#1d4fb0)}.team.i{background:linear-gradient(#36c08a,#16795a)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .card{position:relative;border:0;border-radius:14px;background:#2d2258;padding:6px 4px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 #0008}
@@ -174,6 +177,8 @@ h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;margin:18px 0 8px;
 @media (max-height:500px){#tools button{min-height:44px;font-size:18px;flex-direction:row;gap:6px}#tools button span{font-size:10px}header{padding:3px 10px}.hb{width:40px;height:40px}}
 .team img.mascot{height:46px;width:auto;display:block;margin:0 auto 2px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 #tools button.tapnote{min-height:34px!important;height:34px;flex-direction:row!important;gap:8px;padding:0 8px!important}#tools button.tapnote img{height:24px!important;width:auto!important}
+#bio:empty{display:none!important}@media (max-width:420px){#menu .teams{gap:5px}#menu .team{font-size:min(10px,2.6vw);letter-spacing:-.4px}#menu .logo{padding-left:44px;font-size:24px}}
+@media (max-height:500px){#menu .logo{display:none}#menu h2{margin:4px 0 6px 56px;line-height:34px}#menu #arenas-h{margin-left:0}#menu .team{flex-direction:row;justify-content:center;padding:4px;min-height:44px;font-size:11px}#menu .team svg,#menu .team img.mascot{width:auto;height:30px;margin:0 4px 0 0}#menu .all16{font-size:22px;line-height:30px;height:30px;margin:0 6px 0 0}#menu #go{min-height:44px;font-size:18px;margin:4px auto 2px}}
 body.traymode #throwbar{flex-wrap:nowrap!important}body.traymode #throwbar button[data-item]{flex:1 1 0!important}body.traymode .ttabs{flex-basis:0!important}
 </style>
 </head>
@@ -232,7 +237,8 @@ body.traymode #throwbar{flex-wrap:nowrap!important}body.traymode #throwbar butto
   <div class="logo">POLITICAL PUNCH<small>STRESS RELIEF FOR VOTERS</small></div>
   <h2>1 · Pick your target</h2>
   <div class="teams">
-    <button class="team r on" data-team="R"><svg viewBox="0 0 64 52" id="elephant"></svg>REPUBLICANS</button>
+    <button class="team a on" data-team="A"><span class="all16">16</span>EVERYONE</button>
+    <button class="team r" data-team="R"><svg viewBox="0 0 64 52" id="elephant"></svg>REPUBLICANS</button>
     <button class="team d" data-team="D"><svg viewBox="0 0 64 52" id="donkey"></svg>DEMOCRATS</button>
     <button class="team i" data-team="I"><svg viewBox="0 0 64 52" id="globe"></svg>WORLD LEADERS</button>
   </div>
@@ -1637,7 +1643,7 @@ function drawSpeech(){
 function drawHint(){if(G.hint<=0||G.speech)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-24g';
+const BUILD='2026-12-24h';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -1813,29 +1819,31 @@ function weakOf(ch){const id=Object.keys(CHARS).find(k=>CHARS[k]===ch);return WE
 function renderBio(){const el=$('#bio');if(!el||!CH)return;const id=Object.keys(CHARS).find(k=>CHARS[k]===CH),b=BIO[id]||['?','?','?'];
   el.innerHTML='<canvas></canvas><h3></h3><p><b>Ego:</b> <span></span></p><p><b>Special:</b> <span></span></p><p><b>Weakness:</b> <span></span></p>';
   portrait(el.querySelector('canvas'),CH);el.querySelector('h3').textContent=CH.name.toUpperCase();el.querySelectorAll('p span').forEach((s2,i)=>s2.textContent=b[i]+(i===2&&WEAK[id]?' — '+TOOL_NAME[WEAK[id]]+' hits do 1.5× damage':''));}
-function updSum(){const a=ARENAS.find(x=>x.id===ARENA);const g=$('#gosum');if(g){const id=Object.keys(CHARS).find(k=>CHARS[k]===CH),b=BIO[id]||['','',''];g.innerHTML='<div></div><div class="gosub"></div>';g.firstChild.textContent=(CH?CH.name:'')+(MODE==='rage'?' • Rage Room':' • '+(a?a.name:''));g.lastChild.textContent='Weakness: '+b[2]+(WEAK[id]?' — use '+TOOL_NAME[WEAK[id]]+' for 1.5× damage':'')+' · Gag: '+b[1];}renderBio();}
+function updSum(){if(!PICKED){const g=$('#gosum');if(g)g.innerHTML='<div>Who gets it today? Tap a face.</div>';$('#bio').innerHTML='';return;}const a=ARENAS.find(x=>x.id===ARENA);const g=$('#gosum');if(g){const id=Object.keys(CHARS).find(k=>CHARS[k]===CH),b=BIO[id]||['','',''];g.innerHTML='<div></div><div class="gosub"></div>';g.firstChild.textContent=(CH?CH.name:'')+(MODE==='rage'?' • Rage Room':MODE==='junk'?' • Junk Toss':' • '+(a?a.name:''));g.lastChild.textContent='Weakness: '+b[2]+(WEAK[id]?' — use '+TOOL_NAME[WEAK[id]]+' for 1.5× damage':'')+' · Gag: '+b[1];}renderBio();}
+var PICKED=false; // nobody is pre-selected: the player always chooses
 function renderChars(){
   const box=$('#chars');box.innerHTML='';setTimeout(updSum,0);
-  Object.values(CHARS).filter(ch=>ch.team===team).forEach(ch=>{
-    const b=document.createElement('button');b.className='card'+(CH===ch?' on':'');const cn=document.createElement('canvas');portrait(cn,ch);b.appendChild(cn);
-    const t=document.createElement('b');t.textContent=ch.name;b.appendChild(t);b.onclick=()=>{if(CH===ch&&b.classList.contains('on')){$('#go').click();return;}CH=ch;renderChars();};box.appendChild(b);});
-  const LK=LOCKED[team].filter(n=>!Object.values(CHARS).some(c=>c.name===n));if(LK.length){const r=document.createElement('div');r.className='soonrow';r.style.gridColumn='1/-1';r.innerHTML='<span><b>COMING SOON:</b></span>';LK.forEach(n=>{const sp=document.createElement('span');sp.textContent=n;r.appendChild(sp);});box.appendChild(r);}
+  box.classList.toggle('all',team==='A');Object.values(CHARS).filter(ch=>team==='A'||ch.team===team).forEach(ch=>{
+    const b=document.createElement('button');b.className='card'+(PICKED&&CH===ch?' on':'');const cn=document.createElement('canvas');portrait(cn,ch);b.appendChild(cn);
+    const t=document.createElement('b');t.textContent=ch.name;b.appendChild(t);b.onclick=()=>{if(CH===ch&&b.classList.contains('on')){$('#go').click();return;}CH=ch;PICKED=true;logEv('pick',{ch:CID(),mode:MODE});renderChars();};box.appendChild(b);});
+  const LK=(LOCKED[team]||[]).filter(n=>!Object.values(CHARS).some(c=>c.name===n));if(LK.length){const r=document.createElement('div');r.className='soonrow';r.style.gridColumn='1/-1';r.innerHTML='<span><b>COMING SOON:</b></span>';LK.forEach(n=>{const sp=document.createElement('span');sp.textContent=n;r.appendChild(sp);});box.appendChild(r);}
   if(0)LOCKED[team].forEach(n=>{const b=document.createElement('div');b.className='card lock';b.innerHTML='<span class="soon">SOON</span><div class="q">?</div><b></b>';b.onclick=()=>{const q=b.querySelector('.q');q.textContent='Coming soon!';q.style.fontSize='13px';setTimeout(()=>{q.textContent='?';q.style.fontSize='';},1200);};b.querySelector('b').textContent=n;box.appendChild(b);});
-  const can=Object.values(CHARS).some(ch=>ch.team===team);$('#go').disabled=!can;$('#go').style.opacity=can?1:.4;$('#go').textContent=can?'FIGHT!':'COMING SOON';
+  const can=PICKED;$('#go').disabled=!can;$('#go').style.opacity=can?1:.45;$('#go').textContent=can?'FIGHT!':'PICK A TARGET';
 }
-document.querySelectorAll('.team').forEach(b=>b.onclick=()=>{team=b.dataset.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x===b));
-  const first=Object.values(CHARS).find(ch=>ch.team===team);if(first)CH=first;renderChars();});
+document.querySelectorAll('.team').forEach(b=>b.onclick=()=>{team=b.dataset.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x===b));renderChars();});
 function renderArenas(){const box=$('#arenas');box.innerHTML='';
   ARENAS.forEach(a=>{const b=document.createElement('button');b.className='arena'+(ARENA===a.id?' on':'');b.dataset.id=a.id;b.innerHTML='<canvas></canvas><b></b>';b.querySelector('b').textContent=a.name;
     b.onclick=()=>{ARENA=a.id;document.querySelectorAll('.arena').forEach(x=>x.classList.toggle('on',x===b));updSum();};box.appendChild(b);});drawThumbs();}
 function drawThumbs(){document.querySelectorAll('.arena').forEach(b=>{const cn=b.querySelector('canvas'),c=cn.getContext('2d'),r=cn.getBoundingClientRect();const w=Math.max(160,r.width|0),h=Math.round(w*9/16);
   cn.width=w*2;cn.height=h*2;const s=h*2/560;c.setTransform(s,0,0,s,0,0);drawArena(c,b.dataset.id,w*2/s,560,532,3,0,0);});}
-function openMenu(where){if(where!=='rage'&&MODE!=='rage'&&SAVE.lastQuick&&CHARS[SAVE.lastQuick.char]&&(MODE!=='quick'||!where)){CH=CHARS[SAVE.lastQuick.char];ARENA=SAVE.lastQuick.arena;}
-  if(CH){team=CH.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x.dataset.team===team));}
-  if(where==='rage')MODE='rage';else if(MODE!=='rage'||where==='chars'&&MODE!=='rage')MODE=MODE==='rage'?'rage':'quick';const rg=MODE==='rage';if(rg)ARENA='rage';
+function openMenu(where){const fresh=where==='quick'||where==='rage'||where==='junk';
+  MODE=fresh?where:MODE==='rage'||MODE==='junk'?MODE:'quick';PICKED=!fresh;
+  if(where==='quick'&&SAVE.lastQuick)ARENA=SAVE.lastQuick.arena;
+  team=fresh?'A':CH.team;document.querySelectorAll('.team').forEach(x=>x.classList.toggle('on',x.dataset.team===team));
+  const rg=MODE!=='quick';if(MODE==='rage')ARENA='rage';
   document.querySelectorAll('#arenas, #arenas-h').forEach(e=>e.style.display=rg?'none':'');playing=false;paused=false;$('#pause').classList.add('hide');$('#result').classList.add('hide');$('#throwbar').classList.add('hide');$('#menu').classList.remove('hide');renderChars();renderArenas();
   const m=$('#menu');m.scrollTop=0;if(where==='arenas'){const a=$('#arenas');if(a)m.scrollTop=Math.max(0,a.offsetTop-60);}setInert();}
-$('#go').onclick=()=>{if($('#go').disabled)return;if(MODE==='rage'){startRound({mode:'rage',lv:RAGE_LV,arena:'rage'});return;}if(MODE!=='quick'){MODE='quick';}startRound({mode:'quick',lv:null});return;
+$('#go').onclick=()=>{if($('#go').disabled)return;if(MODE==='rage'){startRound({mode:'rage',lv:RAGE_LV,arena:'rage'});return;}if(MODE==='junk'){launch({mode:'junk',lv:JUNK_LV,char:CID()});return;}if(MODE!=='quick'){MODE='quick';}startRound({mode:'quick',lv:null});return;
   ac();$('#menu').classList.add('hide');playing=true;
   $('#who').textContent=CH.name;const bd=$('#badge');bd.innerHTML=CH.team==='R'?'🐘<i> GOP</i>':CH.team==='D'?'🫏<i> DEM</i>':'🌍<i> WORLD</i>';bd.style.background=CH.team==='R'?'#e63946':CH.team==='D'?'#2f6fd6':'#16795a';
   resize();build();placeBreakables();last=performance.now();setInert();};
@@ -2124,7 +2132,7 @@ function showNews(kind,c,goals,stars,pay){const win=kind!=='timeout',[h,sub]=LV&
   if($('#r-60'))$('#r-60').onclick=()=>startSetRun(CID());
   if($('#r-goals'))$('#r-goals').onclick=()=>launch(RT.cfg);
   if($('#r-target'))$('#r-target').onclick=()=>{const ids=Object.keys(CHARS),cur=CID();const nx=ids[(ids.indexOf(cur)+1+Math.floor(Math.random()*(ids.length-1)))%ids.length];startRound(Object.assign({},RT.cfg,{char:nx}));};
-  $('#newt').onclick=()=>{if(LV&&LV.pilot)logEv('pilot_choice',{c:'menu'});el.classList.add('hide');if(MODE==='quick')openMenu('chars');else if(MODE==='campaign')openScreen('campaign');else if(MODE==='daily')openScreen('daily');else goHome();};
+  $('#newt').onclick=()=>{if(LV&&LV.pilot)logEv('pilot_choice',{c:'menu'});el.classList.add('hide');if(MODE==='quick'||MODE==='junk'||MODE==='rage')openMenu('chars');else if(MODE==='campaign')openScreen('campaign');else if(MODE==='daily')openScreen('daily');else goHome();};
   if($('#r-next'))$('#r-next').onclick=()=>launch({mode:'campaign',lv:nextLv,char:nextLv.char||campaignChar(nextLv)});
   if($('#r-replay'))$('#r-replay').onclick=()=>{logEv('replay_open',{pilot:!!(LV&&LV.pilot)});openReplay();};$('#r-share').onclick=shareNews;el.dataset.shown=Date.now();el.classList.remove('hide');setInert();setTimeout(()=>{const a=$('#r-next')||$('#again');if(a)a.focus();},0);}
 const TUT_LV={id:'tut',name:'How to Play',type:'tutorial',hpx:6,koNoEnd:1,stars:[]};
@@ -2136,7 +2144,7 @@ function restoreMatch(s){MODE=s.MODE;LV=s.LV;CH=s.CH;ARENA=s.ARENA;['#home','#sc
   tool=s.tool;document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));setItem(s.ITEM);$('#throwbar').classList.toggle('hide',!s.tray);applyAllow();setInert();
   {const tb=$('#throwbtn'),sp=tb.querySelector('span'),to=!!throwOnly();tb.classList.toggle('tapnote',to);if(sp)sp.textContent=to?'TAP YOUR TARGET TO THROW':'THROW';}
   $('#tut').classList.add('hide');recBegin();last=performance.now();FX.push({k:'word',text:'BACK TO THE FIGHT!',x:CAM+W/2,y:120,t:0,life:1.4,rot:0,col:'#ffd23f'});}
-function startTutorial(ret){TUT_RET=ret||null;launch({mode:'tutorial',lv:TUT_LV,char:ret&&ret.char?ret.char:ret?CID():'trumpet',arena:'capitol'});}
+function startTutorial(ret){TUT_RET=ret||null;launch({mode:'tutorial',lv:TUT_LV,char:ret&&ret.char?ret.char:CID(),arena:'capitol'});}
 function tutIc(n){const e=$('#tut-ic');e.removeAttribute('data-ic');e.innerHTML='';if(n){e.dataset.ic=n;fillIcons($('#tut'));}}
 function tutStart(){G.tutStep=0;$('#tut').classList.remove('hide');$('#tut-t').textContent=TUT_TXT[0];tutIc('hand_tap');}
 function tutNext(){G.tutStep++;$('#tut-t').textContent=TUT_TXT[G.tutStep];tutIc(['hand_tap','hand_drag','icon_food_tab',''][G.tutStep]);
@@ -2148,7 +2156,7 @@ function tutDone(){SAVE.tut=1;persist();$('#tut').classList.add('hide');if(RT)RT
 $('#edgeL').onclick=()=>{G.camHold=6;G.camT=camClamp(CAM-W*.75);};$('#edgeR').onclick=()=>{G.camHold=6;G.camT=camClamp(CAM+W*.75);};
 $('#center').onclick=()=>{G.camHold=0;};$('#viewroom').onclick=()=>{G.camHold=0;G.wideT=G.wideT>0?0:WIDE_T;};
 $('#tut-skip').onclick=e=>{e.stopPropagation();tutDone();};
-function launch(cfg){if(!cfg.lv||cfg.lv.type==='tutorial')return startRound(cfg);briefing(cfg.lv,()=>startRound(cfg),cfg.mode);}
+function launch(cfg){if(!cfg.lv||cfg.lv.type==='tutorial')return startRound(cfg);briefing(cfg.lv,()=>startRound(cfg),cfg.mode,cfg.char);}
 function campaignChar(lv){const ch=CAMPAIGN.find(x=>x.levels.includes(lv));return ch?ch.id:'trumpet';}
 function nextLevel(){if(MODE!=='campaign'||!LV)return null;for(const ch of CAMPAIGN){const i=ch.levels.indexOf(LV);if(i>=0)return ch.levels[i+1]||null;}return null;}
 function shareNews2(KS){const cv2=document.createElement('canvas');cv2.width=1080;cv2.height=1350;const c=cv2.getContext('2d');
@@ -2341,37 +2349,37 @@ function statsBar(){const ns=nextStamp();return `<div class="hstats"><span>${IC(
 function renderHome(){const d=dailyState(),left=3-d.done.length;
   const bg=KI('menu_bg');$('#home').style.backgroundImage=bg?`linear-gradient(#17112b55,#17112bcc 70%),url(${bg})`:'';
   $('#home').innerHTML=`<div class="hwrap">${KI('logo')?`<img class="logoimg" src="${KI('logo')}" alt="Political Punch">`:'<div class="logo">POLITICAL PUNCH<small>EVERYBODY GETS ROASTED</small></div>'}${statsBar()}
-   ${!SAVE.stars.t1?`<button class="tile big first" data-go="first">${IC('icon_campaign','')}<div><b>PLAY YOUR FIRST MISSION</b><span>Press Conference · smash the podium in 45 s</span></div></button>`:''}
+   <button class="tile big first" data-go="quick">${IC('icon_quickplay','')}<div><b>PICK YOUR TARGET</b><span>16 politicians. You choose who gets it.</span></div></button>
    <button class="tile big" data-go="campaign">${IC('icon_campaign','')}<div><b>CAMPAIGN</b><span>VOTE THEM OUT! — knock their approval rating down to 0%</span></div></button>
-   <div class="tiles"><button class="tile" data-go="quick">${IC('icon_quickplay','')}<div><b>QUICK PLAY</b><span>Pick anyone, any arena</span></div></button>
-   <button class="tile" data-go="rage">${IC('icon_rageroom','')}<div><b>RAGE ROOM</b><span>Wreck the whole office</span></div></button>
+   <div class="tiles"><button class="tile" data-go="rage">${IC('icon_rageroom','')}<div><b>RAGE ROOM</b><span>Wreck the whole office</span></div></button>
    <button class="tile" data-go="daily">${IC('icon_daily','')}<div><b>DAILY CHAOS</b><span>${left?left+' mission'+(left>1?'s':'')+' left today':'All done today ✓'}</span></div></button>
    <button class="tile" data-go="junk">${IC('icon_junktoss','🥤')}<div><b>JUNK TOSS</b><span>Hit them with all 5 objects</span></div></button>
    <button class="tile" data-go="trophies">${IC('icon_trophies','')}<div><b>TROPHIES</b><span>Records & badges</span></div></button>
    <button class="tile" data-go="shop">${IC('icon_shop','')}<div><b>SHOP</b><span>Spend your VOTES</span></div></button>
    <button class="tile" data-go="settings">${IC('icon_settings','')}<div><b>SETTINGS</b><span>Sound, vibration</span></div></button></div>
    <div class="note">Parody &amp; satire · not affiliated with any real person or party<br><span style="opacity:.6">Test build ${BUILD}</span></div></div>`;
-  $('#home').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();const g=b.dataset.go;if(g==='quick'){MODE='quick';LV=null;$('#home').classList.add('hide');openMenu();}
-    else if(g==='rage'){MODE='rage';$('#home').classList.add('hide');openMenu('rage');}else if(g==='junk'){launch({mode:'junk',lv:JUNK_LV});}else if(g==='first'){const l=CAMPAIGN[0].levels[0];launch({mode:'campaign',lv:l,char:CAMPAIGN[0].id});}else openScreen(g);});}
+  $('#home').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();const g=b.dataset.go;if(g==='quick'){MODE='quick';LV=null;$('#home').classList.add('hide');openMenu('quick');}
+    else if(g==='rage'){MODE='rage';$('#home').classList.add('hide');openMenu('rage');}else if(g==='junk'){$('#home').classList.add('hide');openMenu('junk');}else openScreen(g);});}
 function openScreen(name){playing=false;['#home','#menu','#result','#pause'].forEach(s=>$(s).classList.add('hide'));const el=$('#screen');
   CURSCREEN=name;const titles={campaign:IC('icon_campaign','🗺️')+' VOTE THEM OUT!',daily:IC('icon_daily','📰')+' DAILY CHAOS',trophies:IC('icon_trophies','🏆')+' TROPHIES',shop:IC('icon_shop','🛒')+' SHOP',settings:IC('icon_settings','⚙️')+' SETTINGS'};
   el.innerHTML=`<div class="swrap"><div class="sticky"><div class="shead"><button class="hb" id="s-back" aria-label="Back">◀</button><h2>${titles[name]}</h2></div>${statsBar()}</div><div id="s-body"></div></div>`;
   $('#s-back').onclick=goHome;const body=$('#s-body');SCREENS[name](body);el.classList.remove('hide');el.scrollTop=0;setInert();}
 function miniPortrait(id){const cn=document.createElement('canvas');portrait(cn,CHARS[id]);return cn;}
 const SCREENS={
- campaign(body){const map=KI('map_usa');if(!SAVE.seen.appr){SAVE.seen.appr=1;persist();setTimeout(()=>toast('APPROVAL drops 20% per cleared mission. Hit 0% to vote them out!'),500);}let top='<div class="aprs">';
-  CAMPAIGN.forEach(ch=>{const ap=approval(ch);top+=`<div class="apr"><span class="cp" data-c="${ch.id}"></span><div><b>${ch.title}</b><div class="appr"><i style="width:${ap}%"></i><em>APPROVAL ${ap}%</em></div></div>${ap===0?'<span class="ok2">✓</span>':''}</div>`;});
+ campaign(body){const map=KI('map_usa');if(!SAVE.seen.appr){SAVE.seen.appr=1;persist();setTimeout(()=>toast('APPROVAL drops 20% per cleared mission. Hit 0% to vote them out!'),500);}let top='<h3 style="margin:4px 0 6px">CHOOSE WHO TO VOTE OUT</h3><div class="aprs">';
+  CAMPAIGN.forEach(ch=>{const ap=approval(ch);top+=`<button class="apr" data-ch="${ch.id}"><span class="cp" data-c="${ch.id}"></span><div><b>${ch.title}</b><div class="appr"><i style="width:${ap}%"></i><em>APPROVAL ${ap}%</em></div></div>${ap===0?'<span class="ok2">✓</span>':`<span class="go2">${ap===100?'START':'CONTINUE'}</span>`}</button>`;});
   top+='</div>';
   const nodes=[];CAMPAIGN.forEach((ch,ci)=>ch.levels.forEach((l,i)=>{const open=i===0||lvStars(ch.levels[i-1].id)>0;nodes.push({l,ch,ci,i,open,st:lvStars(l.id)});}));
-  const finOpen=CAMPAIGN.every(ch=>lvStars(ch.levels[4].id)>0);nodes.push({l:FINALE,fin:1,open:finOpen,st:lvStars('fin')});const contK=nodes.findIndex(n=>n.open&&n.st===0);
+  const finOpen=CAMPAIGN.every(ch=>lvStars(ch.levels[4].id)>0);nodes.push({l:FINALE,fin:1,open:finOpen,st:lvStars('fin')});const fresh=!CAMPAIGN.some(c=>c.levels.some(l=>lvStars(l.id)>0));let contK=nodes.findIndex(n=>n.open&&n.st===0&&n.ch&&n.ch.id===SAVE.lastCh);if(contK<0)contK=nodes.findIndex(n=>n.open&&n.st===0);
   let html=top+`<div class="map" style="${map?`background-image:url(${map})`:''}">`;
   nodes.forEach((n,k)=>{const pos=MAP_POS[n.l.id],done=n.st>0,img=n.fin?(n.open?'trophy_president':'map_node_locked'):n.l.boss?(n.open?'map_node_boss':'map_node_locked'):!n.open?'map_node_locked':done?'map_node_done':'map_node_open';
     const src=KI(img),own=n.fin?'':CHARS[n.ch.id].team;html+=`<button class="node${n.l.boss||n.fin?' big':''}${n.open?'':' lock'}${k===contK?' cur':''}" style="left:${pos[0]*100}%;top:${pos[1]*100}%" ${n.open?`data-n="${k}"`:'disabled'} aria-label="${n.l.name}">
-      ${src?`<img src="${src}" alt="">`:`<b>${n.open?(n.l.boss?'👑':n.fin?'🏆':n.i+1):'🔒'}</b>`}${n.open&&!n.l.boss&&!n.fin&&!done?`<em>${n.i+1}</em>`:''}${k===contK?'<b class="cont">▶ CONTINUE</b>':''}<span class="${own}">${n.l.name}</span><i>${'★'.repeat(n.st)}${'☆'.repeat(3-n.st)}</i></button>`;});
+      ${src?`<img src="${src}" alt="">`:`<b>${n.open?(n.l.boss?'👑':n.fin?'🏆':n.i+1):'🔒'}</b>`}${n.open&&!n.l.boss&&!n.fin&&!done?`<em>${n.i+1}</em>`:''}${fresh?(n.i===0?'<b class="cont">▶ START</b>':''):k===contK?'<b class="cont">▶ CONTINUE</b>':''}<span class="${own}">${n.l.name}</span><i>${'★'.repeat(n.st)}${'☆'.repeat(3-n.st)}</i></button>`;});
   html+='</div>';body.innerHTML=html;body.querySelectorAll('.cp').forEach(s2=>s2.appendChild(miniPortrait(s2.dataset.c)));
-  {const cn=nodes[contK],st=$('#screen .sticky');if(cn&&cn.ch&&st){const ap=approval(cn.ch),d=document.createElement('div');d.className='curap';d.textContent='NOW: '+CHARS[cn.ch.id].name+' · APPROVAL '+ap+'% · next: '+cn.l.name;st.appendChild(d);}}
-  body.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{MAPSCROLL=$('#screen').scrollTop;const n=nodes[+b.dataset.n];if(n.fin)launch({mode:'campaign',lv:FINALE});else launch({mode:'campaign',lv:n.l,char:n.ch.id});});
-  setTimeout(()=>{const sc=$('#screen');if(MAPSCROLL!=null){sc.scrollTop=MAPSCROLL;return;}const cur=body.querySelector('.node.cur')||[...body.querySelectorAll('.node:not(.lock)')].pop();if(cur){sc.scrollTop=Math.max(0,cur.getBoundingClientRect().top+sc.scrollTop-sc.clientHeight*.6);}},30);},
+  {const cn=nodes[contK],st=$('#screen .sticky');if(cn&&cn.ch&&st&&!fresh){const ap=approval(cn.ch),d=document.createElement('div');d.className='curap';d.textContent='NOW: '+CHARS[cn.ch.id].name+' · APPROVAL '+ap+'% · next: '+cn.l.name;st.appendChild(d);}}
+  body.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{MAPSCROLL=$('#screen').scrollTop;const n=nodes[+b.dataset.n];if(n.fin)launch({mode:'campaign',lv:FINALE});else{SAVE.lastCh=n.ch.id;persist();launch({mode:'campaign',lv:n.l,char:n.ch.id});}});
+  body.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=CAMPAIGN.find(x=>x.id===b.dataset.ch),l=c.levels.find(x=>!lvStars(x.id))||c.levels[0];MAPSCROLL=$('#screen').scrollTop;SAVE.lastCh=c.id;persist();launch({mode:'campaign',lv:l,char:c.id});});
+  setTimeout(()=>{const sc=$('#screen');if(fresh){sc.scrollTop=0;return;}if(MAPSCROLL!=null){sc.scrollTop=MAPSCROLL;return;}const cur=body.querySelector('.node.cur')||[...body.querySelectorAll('.node:not(.lock)')].pop();if(cur){sc.scrollTop=Math.max(0,cur.getBoundingClientRect().top+sc.scrollTop-sc.clientHeight*.6);}},30);},
  daily(body){const d=dailyState(),ms=dailyMissions();
   const stk=SAVE.daily.streak||0,nb=100+20*Math.min(d.last===today()?stk-1:stk,5);body.innerHTML=`<div class="dm feat"><span style="font-size:30px">📺</span><div><b>TODAY'S HEADLINE: One TV. Two Cameras.</b><small>One drop. Two cameras. Make tomorrow's headline.</small><em>${Object.keys((SAVE.pz&&SAVE.pz.found)||{}).length} of 2 headlines found</em></div><button id="d-tv2">PLAY</button></div><p class="hint2">Same 3 missions for every player today. Finish all three for <b>+${nb}</b>. Streak: ${stk} 🔥 — come back tomorrow to grow it (up to +200).</p>`+ms.map((m,i)=>{const done=d.done.includes(m.id);
    return `<div class="dm${done?' done':''}"><span class="cp" data-c="${m.char}"></span><div><b>${m.name}</b><small>${m.desc} · vs ${CHARS[m.char].name} · ${ARENAS.find(a=>a.id===m.arena).name}</small><em>${done?'✓ DONE · +60 claimed':'Reward: +60 VOTES'}</em></div><button data-d="${i}">${done?'PLAY AGAIN':'PLAY'}</button></div>`;}).join('');
@@ -2398,8 +2406,8 @@ const SCREENS={
    $('#st-vib').onclick=()=>{SAVE.settings.vib=SAVE.settings.vib===false;persist();draw();};
    $('#st-reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){localStorage.removeItem('pp_save_v1');location.reload();}else{b.dataset.sure=1;b.textContent='SURE?';}};};draw();}
 };
-function briefing(l,go,mode){const el=$('#pause'),o=objText(l),first=!SAVE.seen.brief;SAVE.seen.brief=1;persist();const bz=bonusOn(l),pb=SAVE.pb&&SAVE.pb[l.id],ch=CHARS[l.char||(CAMPAIGN.find(c=>c.levels.includes(l))||{}).id],wk=ch&&weakOf(ch);
-  el.innerHTML=`<div class="rcard brief2">${(l.type==='target'||l.type==='junk')&&KI('campaign_target')?`<img src="${KI('campaign_target')}" alt="" style="height:54px">`:''}<div class="rko" style="font-size:30px">${l.name.toUpperCase()}</div><p class="brief"></p>
+function briefing(l,go,mode,who){const el=$('#pause'),o=objText(l),first=!SAVE.seen.brief;SAVE.seen.brief=1;persist();const bz=bonusOn(l),pb=SAVE.pb&&SAVE.pb[l.id],ch=CHARS[l.char||(CAMPAIGN.find(c=>c.levels.includes(l))||{}).id],wk=ch&&weakOf(ch);
+  el.innerHTML=`<div class="rcard brief2">${(l.type==='target'||l.type==='junk')&&KI('campaign_target')?`<img src="${KI('campaign_target')}" alt="" style="height:54px">`:''}<div class="rko" style="font-size:30px">${l.name.toUpperCase()}</div>${who?`<p class="explain" style="margin:2px 0 4px">Target: <b>${CHARS[who].name}</b></p>`:''}<p class="brief"></p>
     <div class="bgrid"><div><b>GOAL</b><span class="bg1"></span></div><div><b>TOOLS</b><span class="bg2"></span></div><div><b>TIME</b><span class="bg3"></span></div><div><b>IF YOU FAIL</b><span class="bg4"></span></div></div>
     ${l.stars&&l.stars.length?`<div class="rhint"><b style="font-size:12px">STARS</b>${l.stars.map(k=>`<span>☆ ${STAR[k].l({weap:0,items:0,smashed:0,n:19,best:0,misses:0,cams:0}).replace(/\s*\([^)]*\)$/,'')}</span>`).join('')}</div>`:''}
     ${bz?`<div class="bonusrow">🏅 BONUS RULE: ${BONUS[bz].l.replace('Bonus: ','')}${SAVE.bonus[l.id]?' · Medal earned':''}</div>`:''}${l.type==='smash'?(SAVE.pbs&&SAVE.pbs[l.id]?`<p class="explain">Your best: <b>${SAVE.pbs[l.id].n} smashed</b> (last one at ${SAVE.pbs[l.id].t.toFixed(1)} s)</p>`:''):pb?`<p class="explain">Your best: <b>${pb.toFixed(1)} s</b></p>`:''}${wk&&!(l.allow&&!l.allow.includes(wk))?`<p class="explain">Weak spot: <b>${TOOL_NAME[wk]}</b> does 1.5× damage.</p>`:''}
