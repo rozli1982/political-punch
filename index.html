@@ -1648,7 +1648,7 @@ function drawSpeech(){
 function drawHint(){if(G.hint<=0||G.speech||G.t-G.start<.4||G.wideT>0||G.cd>.6)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-24i';
+const BUILD='2026-12-25a';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -1978,9 +1978,28 @@ const DAILY_POOL=[
  {k:'twofer',name:'Two-for-One',desc:'Break 2 things with a single TV drop',arena:'rage',type:'twofer',allow:['tv'],time:60}];
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function seeded(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
-function dailyMissions(){const r=seeded(today()),pool=DAILY_POOL.slice(),out=[],ids=Object.keys(CHARS),ars=['capitol','debate','beach','fair','london','press','rally','studio'];
+function dailyLegacy(){const r=seeded(today()),pool=DAILY_POOL.slice(),out=[],ids=Object.keys(CHARS),ars=['capitol','debate','beach','fair','london','press','rally','studio'];
   for(let i=0;i<3;i++){const m=pool.splice(Math.floor(r()*pool.length),1)[0];const o=Object.assign({},m,{id:today()+'|'+m.k,day:today(),char:ids[Math.floor(r()*ids.length)],arena:m.arena||ars[Math.floor(r()*ars.length)],stars:['done']});if(o.type==='order')o.seq=[0,1,2,3,4].map(()=>FOOD[Math.floor(r()*3)]);out.push(o);}return out;}
-function dailyState(){if(SAVE.daily.date!==today()){SAVE.daily.date=today();SAVE.daily.done=[];persist();}
+/* Daily calendar: one easy, one medium, one hard; no shared play style within a day; nothing repeats from the day before.
+   Built forward from a fixed date, so the same date gives every player the same missions. */
+const DAILY_TIER=[['food','tv','nopunch','china'],['wreck','order','twofer','combo'],['speed','meltdown','catch']];
+const DAILY_STYLE={food:['throw'],tv:['tv'],nopunch:['ko'],china:['ko','throw'],wreck:['room'],order:['throw'],twofer:['tv','room'],combo:['combo'],speed:['ko'],meltdown:['room'],catch:['catch']};
+const DAILY_SETS=[];for(const a of DAILY_TIER[0])for(const b of DAILY_TIER[1])for(const c of DAILY_TIER[2]){const t=[a,b,c].flatMap(k=>DAILY_STYLE[k]);if(new Set(t).size===t.length)DAILY_SETS.push([a,b,c]);}
+function mixRng(n){let a=(n*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const dayNo=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5);};
+const DAILY_DAYS=[],DAILY_MEM={k:{},c:{},a:{}};
+function dailyPlan(day){const N=3660,n=((dayNo(day)-dayNo('2026-12-25'))%N+N)%N,L=DAILY_MEM,ids=Object.keys(CHARS),ars=['capitol','debate','beach','fair','london','press','rally','studio'];
+  for(let i=DAILY_DAYS.length;i<=n;i++){const r=mixRng(i+1),age=(o,k)=>o[k]==null?9:i-o[k];
+    let best=null,bs=-1;for(const t of DAILY_SETS){if(t.some(k=>age(L.k,k)<2))continue;const v=t.reduce((q,k)=>q+Math.min(age(L.k,k),9),0)+r()*6;if(v>bs){bs=v;best=t;}}
+    const pick=(o,list,gap)=>{const f=list.filter(k=>age(o,k)>gap),k=f[Math.floor(r()*f.length)];o[k]=i;return k;};
+    const out=best.map(k=>{L.k[k]=i;const m=DAILY_POOL.find(x=>x.k===k),o={k,char:pick(L.c,ids,3),arena:m.arena||pick(L.a,ars,1)};if(m.type==='order')o.seq=[0,1,2,3,4].map(()=>FOOD[Math.floor(r()*3)]);return o;});
+    DAILY_DAYS.push(out);}
+  return DAILY_DAYS[n];}
+function dailyMissions(){const day=today();if(SAVE.daily.old===day)return dailyLegacy();
+  return dailyPlan(day).map(p=>Object.assign({},DAILY_POOL.find(m=>m.k===p.k),p,{id:day+'|'+p.k,day,stars:['done']}));}
+function dailyState(){const D=SAVE.daily;
+  if(D.v!==2){D.v=2;if(D.date===today()&&D.done.length)D.old=D.date;persist();} // missions already claimed today under the old calendar: finish the day with that list
+  if(D.date!==today()){const was={date:D.date,done:D.done};D.done=D.prev&&D.prev.date===today()?D.prev.done:[];D.prev=was;D.date=today();persist();}
   if(SAVE.daily.done.some(x=>/^d\d$/.test(x))){const ms=dailyMissions();SAVE.daily.done=SAVE.daily.done.map(x=>/^d\d$/.test(x)&&ms[+x[1]]?ms[+x[1]].id:x);persist();}return SAVE.daily;}
 
 /* ---------- achievements ---------- */
@@ -2054,7 +2073,7 @@ function finishRound(kind){if(kind==='timeout'&&RT&&RT.won)return;if(RT&&RT.koWa
   if(c.ko)SAVE.totals.kos++;if(ARENA==='rage'&&c.n>=19&&c.smashed>=c.n)SAVE.totals.wrecks++;
   const open=SAVE.votes,led=[];let key=LV?LV.id:id+'|'+ARENA,prev=LV?(SAVE.stars[key]||0):(SAVE.qp[key]||0);
   if(LV&&LV.pilot){if(PZ&&PZ.firstFind)led.push(['New headline for your album',30]);else if(PZ&&PZ.cams>=2)led.push(['Headline already collected',0]);else led.push(['No headline yet',0]);}
-  else if(MODE==='daily'){const d=dailyState();if(win&&LV.day&&LV.day!==today()){if(!LV.latePaid){LV.latePaid=1;led.push(["Yesterday's mission",60]);}}else if(win&&!d.done.includes(LV.id)){d.done.push(LV.id);led.push(['Daily mission',60]);if(d.done.length===3){const y=new Date(Date.now()-864e5),yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');d.streak=d.last===yd?d.streak+1:1;d.last=today();led.push(['All 3 dailies (streak '+d.streak+' 🔥)',100+20*Math.min(d.streak-1,5)]);}}else if(win)led.push(['Already claimed today',0]);}
+  else if(MODE==='daily'){const d=dailyState();if(win&&LV.day&&LV.day!==today()){const pv=d.prev&&d.prev.date===LV.day?d.prev.done:null;if(!LV.latePaid&&pv&&!pv.includes(LV.id)){LV.latePaid=1;pv.push(LV.id);led.push(["Yesterday's mission",60]);}}else if(win&&!d.done.includes(LV.id)){d.done.push(LV.id);led.push(['Daily mission',60]);if(d.done.length===3){const y=new Date();y.setHours(12);y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');d.streak=d.last===yd?d.streak+1:1;d.last=today();led.push(['All 3 dailies (streak '+d.streak+' 🔥)',100+20*Math.min(d.streak-1,5)]);}}else if(win)led.push(['Already claimed today',0]);}
   else if(win){if(MODE==='campaign'||MODE==='junk')led.push(prev>0?['Replay clear',5]:['Mission clear',20]);else led.push(['Round clear',10]);if(prev===0&&MODE==='campaign')led.push(['First clear bonus',30]);const ns=Math.max(0,stars-prev);if(ns)led.push(['New star'+(ns>1?'s':'')+' ×'+ns,ns*10]);
     if(key!=='tut'){if(LV)SAVE.stars[key]=Math.max(prev,stars);else SAVE.qp[key]=Math.max(prev,stars);}}
   if(chp)c.apr=[apB,approval(chp)];
@@ -2437,7 +2456,7 @@ resize();build();goHome();{const fr=chalFromHash();if(pilotFromHash()){logEv('pi
 if(/#office\b/.test(location.hash))OfficeUI.open({SFX,asset,logEv,toast,copyLog});
 addEventListener('hashchange',()=>{if(/#office\b/.test(location.hash))OfficeUI.open({SFX,asset,logEv,toast,copyLog});});
 if(location.hash==='#capitol') $('#go').click();
-window.PP={JUNK_LV,TUT_LV,DAILY_POOL,BONUS,bonusOf,get FLOOR(){return FLOOR},get CAM(){return CAM},start:startRound,CAMPAIGN,FINALE,RAGE_LV,get LV(){return LV},get RT(){return RT},SAVE,dailyMissions,finishRound,get W(){return W},G,get B(){return B},get P(){return P},get OBJ(){return OBJ},use,setTool:t=>{tool=t;},step,build,
+window.PP={dailyPlan,dailyState,JUNK_LV,TUT_LV,DAILY_POOL,BONUS,bonusOf,get FLOOR(){return FLOOR},get CAM(){return CAM},start:startRound,CAMPAIGN,FINALE,RAGE_LV,get LV(){return LV},get RT(){return RT},SAVE,dailyMissions,finishRound,get W(){return W},G,get B(){return B},get P(){return P},get OBJ(){return OBJ},use,setTool:t=>{tool=t;},step,build,
   pick:(id,ar)=>{MODE='quick';CH=CHARS[id];ARENA=ar;$('#go').disabled=false;$('#go').click();}};
 Object.defineProperty(window.PP,'PZ',{get(){return PZ}});Object.defineProperty(window.PP,'ST',{get(){return ST}});Object.assign(window.PP,{startPilot,pilotDrop,pzZone,startChallenge,chalVerdict,chalDec,chalEnc,openChalShare,openChalIntro});
 })();
