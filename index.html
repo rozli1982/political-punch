@@ -1025,7 +1025,7 @@ function step(){
   G.kz+=(G.kzT-G.kz)*.06;
   if(G.freeze>0){G.freeze-=DT;return;}
   if(G.stun>0){G.stun=Math.max(0,G.stun-DT);}else if(!grab)G.ctrl=Math.min(1,G.ctrl+DT/.9);
-  if(RT&&RT.spkMsg&&G.t>=RT.spkMsg&&!G.over){RT.spkMsg=0;FX=FX.filter(e=>e.k!=='word'||e.imp);FX.push({k:'word',text:'FEEDBACK! HITS COUNT DOUBLE!',x:CAM+(W>HV*1.5?W*.25:W/2),y:120,t:0,life:2,rot:0,col:'#ffd23f'});}
+  if(RT&&RT.spkMsg&&G.t>=RT.spkMsg&&!G.over){RT.spkMsg=0;G.readyAt=G.t;G.cdLen=0;FX=FX.filter(e=>e.k!=='word');FX.push({k:'word',text:'FEEDBACK! HITS COUNT DOUBLE!',x:CAM+(W>HV*1.5?W*.25:W/2),y:120,t:0,life:2,rot:0,col:'#ffd23f'});}
   if(dazed()&&!G.over){G.dizzy=Math.max(G.dizzy,90);G.ctrl=Math.min(G.ctrl,.6);G.taunt=0;}
   G.dizzy=Math.max(0,G.dizzy-DT*9);G.hurt=Math.max(0,G.hurt-DT);G.ko=Math.max(0,G.ko-DT);
   for(const m of G.mess)m.t+=DT;G.mess=G.mess.filter(m=>m.t<6);
