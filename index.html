@@ -87,7 +87,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 .news{display:flex;flex-direction:column;max-height:calc(100vh - 24px);overflow:hidden!important;padding-bottom:10px!important}.news .art{overflow-y:auto;min-height:0;flex:1}.news .rbtns{flex:none;padding-top:8px;border-top:2px solid #1b1b1b33}
 .ledger{margin:6px 0;font-size:12px;text-align:left;background:#e6dcc4;border-radius:10px;padding:6px 10px}.ledger div{display:flex;justify-content:space-between}.ledger .tot{border-top:1px solid #0003;margin-top:3px;padding-top:3px;font-weight:900}
 #throwbtn.tapnote{pointer-events:none;opacity:.92}#throwbtn.tapnote span{font-size:12px;letter-spacing:.5px}
-#throwbar button[data-item]{position:relative}#throwbar button.want{box-shadow:inset 0 0 0 4px #ffd23f;animation:wantp .8s ease-in-out infinite alternate}@keyframes wantp{to{box-shadow:inset 0 0 0 7px #ffd23f}}#tools button{position:relative}#tools button.got::after,#throwbar button.got::after{content:'✓';position:absolute;top:2px;right:6px;font:900 16px system-ui;color:#1f9d3a}#tools button.got::after{top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#4cd964;color:#14101f;font:900 12px/17px system-ui;text-align:center}
+#throwbar button[data-item]{position:relative}#throwbar button.want{box-shadow:inset 0 0 0 4px #ffd23f;animation:wantp .8s ease-in-out infinite alternate}@keyframes wantp{to{box-shadow:inset 0 0 0 7px #ffd23f}}#tools button{position:relative}#tools button.got::after,#throwbar button.got::after{content:'✓';position:absolute;top:2px;right:6px;font:900 16px system-ui;color:#1f9d3a}#tools button.got::after{top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#4cd964;color:#14101f;font:900 12px/17px system-ui;text-align:center}#tools button.got[data-n]::after{content:'✓' attr(data-n);left:3px;right:auto;width:auto;min-width:17px;padding:0 4px;border-radius:9px}
 .netv{display:inline-block;margin:4px 0;padding:3px 12px;border-radius:999px;background:#1f9d3a;color:#fff;font:900 14px system-ui}.dm.feat{border:3px solid #ffd23f;background:#2d2258}.medalprev{font:700 11px system-ui;color:#8a7a50;text-align:center;margin:-2px 0 4px}
 #chal{position:fixed;inset:0;z-index:61;background:rgba(11,8,22,.94);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}#chal.hide{display:none}
 .chbox{width:min(420px,100%);background:#f6efdc;color:#14101f;border-radius:16px;padding:14px;box-shadow:0 8px 30px #000a;text-align:center}
@@ -872,7 +872,7 @@ G.hpShow+=(G.hp-G.hpShow)*.15;const v=G.hpShow/(G.hpMax||100),f=$('#egofill');f.
    const eL=$('#edgeL'),eR=$('#edgeR');eL.classList.toggle('hide',!rm||!L);eR.classList.toggle('hide',!rm||!R2);const eimg=side=>{if(!G.brk)return'';const b=G.brk.find(b=>!b.broken&&(side<0?b.x<CAM+8:b.x>CAM+W-8));const im=b&&IMGOF(b.t);return im&&im.src?'<img src="'+im.src+'" alt="" style="height:22px;vertical-align:middle">':'';};
    if(L)eL.innerHTML='‹ '+L+(L<=2?' '+eimg(-1):' left');if(R2)eR.innerHTML=(R2<=2?eimg(1)+' ':'')+R2+(R2<=2?' ›':' right ›');
    $('#camctl').classList.toggle('hide',!(roomGoal&&hasRoom()&&RW>W+20&&playing));$('#center').classList.toggle('hide',!(G.camHold>0));$('#vrt').textContent=G.wideT>0?'SKIP':'ROOM TOUR';}
-  {const wk=LV&&RT&&(LV.stars||[]).some(k=>/^weap/.test(k));document.querySelectorAll('#tools button[data-tool]').forEach(b=>b.classList.toggle('got',!!(wk&&RT.hitW[b.dataset.tool])));}
+  {const wk=LV&&RT&&(LV.stars||[]).some(k=>/^weap/.test(k));document.querySelectorAll('#tools button[data-tool]').forEach(b=>{const t=b.dataset.tool,n=wk?t==='throw'?ALL_THROW.filter(k=>RT.hitW[k]).length:RT.hitW[t]?1:0:0;b.classList.toggle('got',n>0);if(t==='throw'&&n)b.dataset.n=n;else delete b.dataset.n;});}
   {const wk=LV&&RT&&(LV.stars||[]).some(k=>/^weap/.test(k)),tk=LV&&(LV.type==='hits'||LV.type==='junk')&&RT;document.querySelectorAll('#throwbar button[data-item]').forEach(b=>{b.classList.toggle('got',!!(tk&&RT.itemSet&&RT.itemSet[b.dataset.item]||wk&&RT.hitW[b.dataset.item]));b.classList.toggle('want',!!(tk&&RT.req&&RT.req===b.dataset.item));});}
   {const f=CHAL_FR(),mi=$('#mission');let hot=false;if(f&&RT&&!RT.done&&!(G.cd>.6)){const t=G.t-RT.start;hot=t>=f.t-2;if(t>=f.t-3&&!RT.hot3){RT.hot3=1;FX.push({k:'word',text:"3 SECONDS TO BEAT THEIR TIME!",x:CAM+W/2,y:150,t:0,life:1.2,rot:0,col:'#ff6b6b',small:1});}
     if(t>=f.t&&!RT.hot0){RT.hot0=1;FX.push({k:'word',text:"BEHIND! KEEP GOING!",x:CAM+W/2,y:150,t:0,life:1.2,rot:0,col:'#ff6b6b',small:1});}}mi.classList.toggle('hot',hot);}
@@ -1320,7 +1320,7 @@ const RIGS={trumpet:{s:.14,k:.5,layers:{torso:[340,234],arm_front:[17,450,125,10
   giorgia:{s:.14,k:.5,layers:{torso:[350,237],arm_front:[28,446,124,120,35],arm_back:[1115,446,136,120,36],leg_front:[345,1014,222,269,213],leg_back:[794,1014,217,269,212],hand_fist:[171,24,299.5,24],hand_open:[139,24,300.5,24],hand_point:[162,24,300.0,24],hand_sig:[145,24,298.5,24],hand_relaxed:[215,24,300.0,24]},
   j:{neck:[799.5,317.5],shF:[400.5,567.5],shB:[1198.5,567.5],elF:[309.5,796.5],elB:[1289.5,796.5],wrF:[102.5,1089.5],wrB:[1496.5,1089.5],hipF:[586.5,1279.5],hipB:[1012.5,1279.5],knF:[573.5,1611.5],knB:[1025.5,1611.5],anF:[530.5,1984.5],anB:[1068.5,1984.5]},sole:190}};
 {const HD={trumpet:0.075,byeden:0.085,deslamtis:0.085,macaron:0.085,barack:0.075,keir:0.085,kamala:0.075,fence:0.055,giorgia:0.05,bernie:0.07,bruise:0.07,dance:0.07};for(const k in HD)CHARS[k].headDrop=HD[k];}
-window.__rigdbg=()=>({RIGS,SKIN,rigOn,render,cv,setPlay:v=>{playing=v;},CHn:()=>CH,sc:()=>scale*dpr,doChain,RTn:()=>RT,FXn:()=>FX,STn:()=>ST});
+window.__rigdbg=()=>({faceBox,showNews:(...x)=>showNews(...x),RIGS,SKIN,rigOn,render,cv,setPlay:v=>{playing=v;},CHn:()=>CH,sc:()=>scale*dpr,doChain,RTn:()=>RT,FXn:()=>FX,STn:()=>ST});
 const RIG_NAMES=['rig_torso','rig_arm_front','rig_arm_back','rig_leg_front','rig_leg_back','rig_hand_fist','rig_hand_open','rig_hand_point','rig_hand_sig'];
 function rigOn(I){return !window.__norig&&CH.rig&&I.rig_torso&&I.rig_torso.complete&&I.rig_torso.naturalWidth>0;}
 function rigMesh(I,R,L,a,b,c){const key='_m_'+L;if(R[key]&&R[key].img===I['rig_'+L])return R[key];const o=R.layers[L],k=R.k,f=p=>({x:(p[0]-o[0])*k,y:(p[1]-o[1])*k});
@@ -1621,15 +1621,21 @@ function layoutSpeech(){
 function faceBox(){const a=headAng(),d=HW()*.5,x=B.neck.x+Math.sin(a)*d,y=B.neck.y-Math.cos(a)*d,r=HW()*.36;return{x:x-r,y:y-r,w:r*2,h:r*2};}
 function wordBoxes(){const rg=ringBox(),used=[];ctx.save();ctx.font='900 36px Impact,"Arial Black",system-ui';
   const ws=FX.filter(f=>f.k==='word'&&f.t<f.life);
-  for(const pass of [0,1])for(const f of ws){if(!!f.imp!==!!pass)continue;const tw=ctx.measureText(f.text).width,av=VIEW.r-VIEW.l-24,sc=Math.min(f.small?.66:1.1,av/tw),w=tw*sc,h=40*sc,x=Math.min(Math.max(f.x,VIEW.l+12+w/2),VIEW.r-12-w/2),y0=f.y-(f.t/f.life)*30;
+  for(const pass of [0,1])for(const f of ws){if(!!f.imp!==!!pass)continue;const tw=ctx.measureText(f.text).width,av=VIEW.r-VIEW.l-24,sc=Math.min(f.small?.66:1.1,av/tw),w=tw*sc,h=40*sc;let x=Math.min(Math.max(f.x,VIEW.l+12+w/2),VIEW.r-12-w/2),y0=f.y-(f.t/f.life)*30;
     const bx=y=>({x:x-w/2,y:y-h/2,w,h}),free=y=>y-h/2>=2&&!hitBox(bx(y),rg)&&!hitBox(bx(y),SBOX)&&!used.some(u=>hitBox(bx(y),u,1));
     let y=y0;
     if(pass){if(f.hid)continue;
       if(f.wx==null){const F=faceBox(),clr=(X,Y)=>{const b={x:X-w/2,y:Y-h/2,w,h};return Y-h/2>=2&&!hitBox(b,F)&&!hitBox(b,rg)&&!hitBox(b,SBOX)&&!used.some(u=>hitBox(b,u,1));},cl=X=>Math.min(Math.max(X,VIEW.l+12+w/2),VIEW.r-12-w/2),hx=F.x+F.w/2;
         const o=[[x,f.y],[cl(2*hx-f.x),f.y],[x,F.y-h/2-6],[x,F.y+F.h+h/2+8]].find(q=>clr(q[0],q[1]));if(!o){f.hid=1;continue;}f.wx=o[0];f.y=o[1];}
       f.tw=tw;f.sx=Math.min(Math.max(f.wx,VIEW.l+12+w/2),VIEW.r-12-w/2);f.sy=f.y-(f.t/f.life)*16;if(f.t<f.life*.8&&hitBox({x:f.sx-w/2,y:f.sy-h/2,w,h},faceBox()))f.t=f.life*.8; /* the head swung into it: fade out */ f.fit=Math.min(1,av/tw/(f.small?.66:1.1));used.push({x:f.sx-w/2,y:f.sy-h/2,w,h});continue;}
-    else{if(f.dy!=null&&free(y0+f.dy))y=y0+f.dy;else if(!free(y0)){const c=[];if(SBOX)c.push(SBOX.y-h/2-6,SBOX.y+SBOX.h+h/2+6);if(rg)c.push(rg.y-h/2-6,rg.y+rg.h+h/2+6);for(const u of used)c.push(u.y-h/2-4,u.y+u.h+h/2+4);
-        const g=c.filter(free).sort((a,b)=>Math.abs(a-y0)-Math.abs(b-y0));if(g.length)y=g[0];}f.dy=y-y0;}
+    else{ // messages keep clear of the face, the target ring, the speech bubble and each other; they slide away when the head swings in
+      const F=faceBox(),fp={x:F.x-8,y:F.y-8,w:F.w+16,h:F.h+16},cl=X=>Math.min(Math.max(X,VIEW.l+12+w/2),VIEW.r-12-w/2),B2=(X,Y)=>({x:X-w/2,y:Y-h/2,w,h}),top=h/2+4,bot=FLOOR-h/2;
+      const ok=(X,Y,all)=>{const b=B2(X,Y);return Y>=top&&Y<=bot&&!hitBox(b,fp)&&!used.some(u=>hitBox(b,u,1))&&!(all&&(hitBox(b,rg)||hitBox(b,SBOX)));};
+      if(f.tx==null){f.tx=0;f.dy=0;}
+      if(!ok(cl(x+f.tx),y0+f.dy,1)){const ys=[y0,F.y-h/2-22,F.y+F.h+h/2+22],xs=[x,cl(fp.x+fp.w+w/2+12),cl(fp.x-w/2-12)];if(SBOX)ys.push(SBOX.y-h/2-6,SBOX.y+SBOX.h+h/2+6);if(rg)ys.push(rg.y-h/2-6,rg.y+rg.h+h/2+6);for(const u of used)ys.push(u.y-h/2-4,u.y+u.h+h/2+4);
+        const cx=x+f.tx,cy=y0+f.dy,all=[];for(const Y of ys)for(const X of xs)all.push([X,Y,Math.hypot(X-cx,Y-cy)]);all.sort((a,b)=>a[2]-b[2]);const g=all.find(a=>ok(a[0],a[1],1))||all.find(a=>ok(a[0],a[1],0));if(g){f.tx=g[0]-x;f.dy=g[1]-y0;}}
+      if(f.ex==null){f.ex=f.tx;f.ey=f.dy;}else{f.ex+=(f.tx-f.ex)*.5;f.ey+=(f.dy-f.ey)*.5;}
+      x=cl(x+f.ex);y=y0+f.ey;}
     f.tw=tw;f.sx=x;f.sy=y;f.fit=Math.min(1,av/tw/(f.small?.66:1.1));used.push(bx(y));}
   ctx.restore();}
 function drawSpeech(){
@@ -1648,7 +1654,7 @@ function drawSpeech(){
 function drawHint(){if(G.hint<=0||G.speech||G.t-G.start<.4||G.wideT>0||G.cd>.6)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-25a';
+const BUILD='2026-12-25b';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -1978,8 +1984,8 @@ const DAILY_POOL=[
  {k:'twofer',name:'Two-for-One',desc:'Break 2 things with a single TV drop',arena:'rage',type:'twofer',allow:['tv'],time:60}];
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function seeded(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
-function dailyLegacy(){const r=seeded(today()),pool=DAILY_POOL.slice(),out=[],ids=Object.keys(CHARS),ars=['capitol','debate','beach','fair','london','press','rally','studio'];
-  for(let i=0;i<3;i++){const m=pool.splice(Math.floor(r()*pool.length),1)[0];const o=Object.assign({},m,{id:today()+'|'+m.k,day:today(),char:ids[Math.floor(r()*ids.length)],arena:m.arena||ars[Math.floor(r()*ars.length)],stars:['done']});if(o.type==='order')o.seq=[0,1,2,3,4].map(()=>FOOD[Math.floor(r()*3)]);out.push(o);}return out;}
+function dailyLegacy(day){const r=seeded(day),pool=DAILY_POOL.slice(),out=[],ids=Object.keys(CHARS),ars=['capitol','debate','beach','fair','london','press','rally','studio'];
+  for(let i=0;i<3;i++){const m=pool.splice(Math.floor(r()*pool.length),1)[0];const o=Object.assign({},m,{id:day+'|'+m.k,day:day,char:ids[Math.floor(r()*ids.length)],arena:m.arena||ars[Math.floor(r()*ars.length)],stars:['done']});if(o.type==='order')o.seq=[0,1,2,3,4].map(()=>FOOD[Math.floor(r()*3)]);out.push(o);}return out;}
 /* Daily calendar: one easy, one medium, one hard; no shared play style within a day; nothing repeats from the day before.
    Built forward from a fixed date, so the same date gives every player the same missions. */
 const DAILY_TIER=[['food','tv','nopunch','china'],['wreck','order','twofer','combo'],['speed','meltdown','catch']];
@@ -1995,12 +2001,29 @@ function dailyPlan(day){const N=3660,n=((dayNo(day)-dayNo('2026-12-25'))%N+N)%N,
     const out=best.map(k=>{L.k[k]=i;const m=DAILY_POOL.find(x=>x.k===k),o={k,char:pick(L.c,ids,3),arena:m.arena||pick(L.a,ars,1)};if(m.type==='order')o.seq=[0,1,2,3,4].map(()=>FOOD[Math.floor(r()*3)]);return o;});
     DAILY_DAYS.push(out);}
   return DAILY_DAYS[n];}
-function dailyMissions(){const day=today();if(SAVE.daily.old===day)return dailyLegacy();
+function dailyMissions(day=today()){if(SAVE.daily.old===day)return dailyLegacy(day);
   return dailyPlan(day).map(p=>Object.assign({},DAILY_POOL.find(m=>m.k===p.k),p,{id:day+'|'+p.k,day,stars:['done']}));}
-function dailyState(){const D=SAVE.daily;
-  if(D.v!==2){D.v=2;if(D.date===today()&&D.done.length)D.old=D.date;persist();} // missions already claimed today under the old calendar: finish the day with that list
-  if(D.date!==today()){const was={date:D.date,done:D.done};D.done=D.prev&&D.prev.date===today()?D.prev.done:[];D.prev=was;D.date=today();persist();}
-  if(SAVE.daily.done.some(x=>/^d\d$/.test(x))){const ms=dailyMissions();SAVE.daily.done=SAVE.daily.done.map(x=>/^d\d$/.test(x)&&ms[+x[1]]?ms[+x[1]].id:x);persist();}return SAVE.daily;}
+/* Payment ledger: one record per calendar day {done:[mission keys], bonus:paid amount, streak, full}. The screen and the payout both read it. */
+const shiftDay=(day,n)=>{const[y,m,d]=day.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10);};
+const streakPay=n=>100+20*Math.min(n-1,5);
+function dailyDay(day,make){const L=SAVE.daily.log;if(!L[day]&&make){L[day]={done:[]};const k=Object.keys(L);if(k.length>400)delete L[k[0]];}return L[day]||{done:[]};}
+const nextStreak=day=>{const y=dailyDay(shiftDay(day,-1));return(y.bonus?y.streak:0)+1;};
+function dailyMigrate(){const D=SAVE.daily;if(D.v===3)return;
+  if(D.v!==2&&D.date===today()&&(D.done||[]).length)D.old=D.date; // claimed today under the first calendar: finish the day with that list
+  const L=D.log={},put=(day,done)=>{if(!day||!done||!done.length)return;const ms=dailyMissions(day);(L[day]||(L[day]={done:[]})).done=done.map(x=>/^d\d$/.test(x)?(ms[+x[1]]||{}).k:x.split('|')[1]).filter(Boolean);};
+  if(D.last)for(let n=Math.min(D.streak||0,60);n>=1;n--)L[shiftDay(D.last,n-(D.streak||0))]={done:[],bonus:streakPay(n),streak:n,full:1};
+  if(D.prev)put(D.prev.date,D.prev.done);put(D.date,D.done);
+  D.v=3;delete D.date;delete D.done;delete D.prev;D.streak=0;persist();}
+function dailyState(){dailyMigrate();const day=today(),d=dailyDay(day),ms=dailyMissions(day),has=k=>!!d.full||d.done.includes(k),n=nextStreak(day);
+  const st={day,has,left:ms.filter(m=>!has(m.k)).length,paid:d.bonus||0,offer:streakPay(n),streak:d.bonus?d.streak:n-1};SAVE.daily.streak=st.streak;return st;}
+/* A mission belongs to the day it was dealt. Finishing it after midnight still counts for that day, including the all-three bonus. */
+function dailyClaim(l){dailyMigrate();const now=today(),day=l.day||now,late=day!==now,out=[];
+  if(day<shiftDay(now,-1))return[['Mission expired',0]];
+  const d=dailyDay(day,1);if(d.full||d.done.includes(l.k))return[[late?'Already claimed':'Already claimed today',0]];
+  d.done.push(l.k);out.push([late?"Yesterday's mission":'Daily mission',60]);
+  if(!d.bonus&&dailyMissions(day).every(m=>d.done.includes(m.k))){d.streak=nextStreak(day);d.bonus=streakPay(d.streak);out.push(['All 3 dailies (streak '+d.streak+' 🔥)',d.bonus]);
+    for(let q=shiftDay(day,1),n=d.streak+1;dailyDay(q).bonus;q=shiftDay(q,1),n++)dailyDay(q).streak=n;}
+  dailyState();return out;}
 
 /* ---------- achievements ---------- */
 const ACH=[
@@ -2046,7 +2069,8 @@ function startRound(cfg){MODE=cfg.mode;document.body.classList.toggle('pilotmode
   if(LV&&(LV.openTray||throwOnly())){tool='throw';document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x.dataset.tool==='throw'));const tb=$('#throwbar');tb.classList.remove('hide');if(!LV.allow)setTab(LV.openTray);const f=LV.allow?LV.allow[0]:(LV.openTray==='food'?'tomato':'mug');setItem(f);}
   if(hasRoom()&&RW>W+20){G.wideT=WIDE_T;G.wideFrom=null;CAM=0;}
   if(MODE==='tutorial')tutStart();else $('#tut').classList.add('hide');
-  if(!SAVE.seen.ego&&MODE!=='tutorial'&&MODE!=='pilot'){SAVE.seen.ego=1;persist();setTimeout(()=>toast('EGO = their health this round. Knock it to zero!'),900);}
+  if(LV&&LV.type==='twofer'){if(!SAVE.seen.twofer){SAVE.seen.twofer=1;persist();setTimeout(()=>toast('Drop one TV between two objects.'),900);}}
+  else if(!SAVE.seen.ego&&MODE!=='tutorial'&&MODE!=='pilot'&&(!LV||LV.type==='ko'||LV.type==='gauntlet')){SAVE.seen.ego=1;persist();setTimeout(()=>toast('EGO = their health this round. Knock it to zero!'),900);}
   if(LV){FX.push({k:'word',text:LV.name.toUpperCase(),x:CAM+(W>HV*1.5?W*.2:W/2),y:120,t:0,life:2,rot:0,col:'#ffd23f'});G.hint=0;}}
 function noteUse(key){if(!RT)return;RT.weap[ALL_THROW.includes(key)?'throw:'+key:key]=1;if(ALL_THROW.includes(key))RT.items[key]=1;}
 function hasChain(q){for(let i=0;i+2<q.length;i++){const a=q.slice(i,i+3);if(a.every(x=>FOOD.includes(x))&&new Set(a).size===3)return true;}return false;}
@@ -2073,7 +2097,7 @@ function finishRound(kind){if(kind==='timeout'&&RT&&RT.won)return;if(RT&&RT.koWa
   if(c.ko)SAVE.totals.kos++;if(ARENA==='rage'&&c.n>=19&&c.smashed>=c.n)SAVE.totals.wrecks++;
   const open=SAVE.votes,led=[];let key=LV?LV.id:id+'|'+ARENA,prev=LV?(SAVE.stars[key]||0):(SAVE.qp[key]||0);
   if(LV&&LV.pilot){if(PZ&&PZ.firstFind)led.push(['New headline for your album',30]);else if(PZ&&PZ.cams>=2)led.push(['Headline already collected',0]);else led.push(['No headline yet',0]);}
-  else if(MODE==='daily'){const d=dailyState();if(win&&LV.day&&LV.day!==today()){const pv=d.prev&&d.prev.date===LV.day?d.prev.done:null;if(!LV.latePaid&&pv&&!pv.includes(LV.id)){LV.latePaid=1;pv.push(LV.id);led.push(["Yesterday's mission",60]);}}else if(win&&!d.done.includes(LV.id)){d.done.push(LV.id);led.push(['Daily mission',60]);if(d.done.length===3){const y=new Date();y.setHours(12);y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');d.streak=d.last===yd?d.streak+1:1;d.last=today();led.push(['All 3 dailies (streak '+d.streak+' 🔥)',100+20*Math.min(d.streak-1,5)]);}}else if(win)led.push(['Already claimed today',0]);}
+  else if(MODE==='daily'){if(win)led.push(...dailyClaim(LV));}
   else if(win){if(MODE==='campaign'||MODE==='junk')led.push(prev>0?['Replay clear',5]:['Mission clear',20]);else led.push(['Round clear',10]);if(prev===0&&MODE==='campaign')led.push(['First clear bonus',30]);const ns=Math.max(0,stars-prev);if(ns)led.push(['New star'+(ns>1?'s':'')+' ×'+ns,ns*10]);
     if(key!=='tut'){if(LV)SAVE.stars[key]=Math.max(prev,stars);else SAVE.qp[key]=Math.max(prev,stars);}}
   if(chp)c.apr=[apB,approval(chp)];
@@ -2091,13 +2115,14 @@ function headline0(kind,c){const N=CH.name.toUpperCase(),T=c.time.toFixed(1),rec
   if(kind!=='timeout'&&!LV&&MODE==='quick'&&c.weap>=4){const f=[['FOUR TOOLS, ZERO TALKING POINTS',N+' had no answer for any of them.'],['VARIETY SHOW FLATTENS '+N,'Critics praise the range of props.'],[N+' LOSES DEBATE TO A TOOLBOX','The toolbox is now polling at 60%.'],['BIPARTISAN SUPPORT FOR ALL FOUR TOOLS','Undecided voters asked for a fifth.'],[c.weap+' TOOLS, '+T+' SECONDS, NO COMMENT','A spokesperson was also hit.']].filter(x=>!rec.includes(x[0]));if(f.length)return f[(Math.random()*f.length)|0];}
   if(kind!=='timeout'&&LV&&LV.type==='cash')return['FORTY PEARLS, ZERO COMMENT','Beachgoers are still finding them.'];
   if(kind!=='timeout'&&!(LV&&(LV.boss||LV.type==='gauntlet'))){const ev=[],room=MODE==='rage'||(LV&&LV.type==='smash');
+    if(c.double&&LV&&LV.type==='twofer')ev.push(['ONE TV, TWO WRITE-OFFS','Accounting has asked for a bigger form.']);
     if(c.chainX>=3)ev.push(['CHAIN REACTION x'+c.chainX+' FLATTENS THE '+(ARENAS.find(a=>a.id===ARENA)||{name:'ROOM'}).name.toUpperCase(),'Witnesses describe it as "dominoes, but expensive."']);
     if(c.flushed)ev.push([N+' FLUSHED OUT FROM BEHIND THE '+brkName(c.flushed).toUpperCase(),'Aides insist it was "a planned photo op."']);
     if(c.caught)ev.push(['CANDIDATE CAUGHT FLIP-FLOPPING','Witnesses say the footwear came right back.']);
-    if(c.double)ev.push(ARENA==='studio'?['TWO-FOR-ONE: TV WIPES OUT THE SET','Network calls it "must-see TV."']:['ONE TV, TWO WRITE-OFFS','Accounting has asked for a bigger form.']);
+    if(c.double&&!(LV&&LV.type==='twofer'))ev.push(ARENA==='studio'?['TWO-FOR-ONE: TV WIPES OUT THE SET','Network calls it "must-see TV."']:['ONE TV, TWO WRITE-OFFS','Accounting has asked for a bigger form.']);
     if(c.podium&&c.cams>=2)ev.push(['OFF THE RECORD: PODIUM AND CAMERAS DOWN','"I said off the record!" — '+CH.name]);
     if(c.podium)ev.push(['CAMPAIGN LOSES ITS PLATFORM','The podium did not survive the press conference.']);
-    if(c.req)ev.push(['RALLY CROWD GETS ITS '+ITEM_NAME[c.req].toUpperCase(),'"We want '+ITEM_NAME[c.req].toLowerCase()+'!" Request granted.']);
+    if(c.req)ev.push([(ARENA==='rally'?'RALLY':'THE')+' CROWD GETS ITS '+ITEM_NAME[c.req].toUpperCase(),'"We want '+ITEM_NAME[c.req].toLowerCase()+'!" Request granted.']);
     if(c.pies>=3)ev.push(['POLLS SHOW STRONG SUPPORT FOR PIE',c.pies+' cream pies landed. Bakers declare victory.']);
     if(!room){if(c.last==='slipper')ev.push(['CANDIDATE FLIP-FLOPS ON LIVE TV','Footwear experts call it a stunning reversal.']);
     if(c.last==='tv')ev.push(['RATINGS CRASH AS TV LANDS ON '+N,'Network blames "technical difficulties."']);
@@ -2372,7 +2397,7 @@ function shareNews(){if(!NEWS)return;const KS=setReady('kamp');if(KS&&KS.newspap
 var CURSCREEN='',MAPSCROLL=null;
 function goHome(){rollBtn(false);CURSCREEN='';playing=false;paused=false;['#menu','#screen','#result','#pause'].forEach(s=>$(s).classList.add('hide'));$('#throwbar').classList.add('hide');renderHome();$('#home').classList.remove('hide');$('#home').scrollTop=0;setInert();}
 function statsBar(){const ns=nextStamp();return `<div class="hstats"><span>${IC('icon_star','★')} ${totalStars()}${ns?`<small> · next stamp in ${ns[0]-totalStars()}★</small>`:''}</span><span>${IC('icon_votes','🗳️')} ${SAVE.votes} VOTES</span></div>`;}
-function renderHome(){const d=dailyState(),left=3-d.done.length;
+function renderHome(){const left=dailyState().left;
   const bg=KI('menu_bg');$('#home').style.backgroundImage=bg?`linear-gradient(#17112b55,#17112bcc 70%),url(${bg})`:'';
   $('#home').innerHTML=`<div class="hwrap">${KI('logo')?`<img class="logoimg" src="${KI('logo')}" alt="Political Punch">`:'<div class="logo">POLITICAL PUNCH<small>EVERYBODY GETS ROASTED</small></div>'}${statsBar()}
    <button class="tile big first" data-go="quick">${IC('icon_quickplay','')}<div><b>PICK YOUR TARGET</b><span>16 politicians. You choose who gets it.</span></div></button>
@@ -2407,7 +2432,7 @@ const SCREENS={
   body.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=CAMPAIGN.find(x=>x.id===b.dataset.ch),l=c.levels.find(x=>!lvStars(x.id))||c.levels[0];MAPSCROLL=$('#screen').scrollTop;SAVE.lastCh=c.id;persist();launch({mode:'campaign',lv:l,char:c.id});});
   setTimeout(()=>{const sc=$('#screen');if(fresh){sc.scrollTop=0;return;}if(MAPSCROLL!=null){sc.scrollTop=MAPSCROLL;return;}const cur=body.querySelector('.node.cur')||[...body.querySelectorAll('.node:not(.lock)')].pop();if(cur){sc.scrollTop=Math.max(0,cur.getBoundingClientRect().top+sc.scrollTop-sc.clientHeight*.6);}},30);},
  daily(body){const d=dailyState(),ms=dailyMissions();
-  const stk=SAVE.daily.streak||0,nb=100+20*Math.min(d.last===today()?stk-1:stk,5);body.innerHTML=`<div class="dm feat"><span style="font-size:30px">📺</span><div><b>TODAY'S HEADLINE: One TV. Two Cameras.</b><small>One drop. Two cameras. Make tomorrow's headline.</small><em>${Object.keys((SAVE.pz&&SAVE.pz.found)||{}).length} of 2 headlines found</em></div><button id="d-tv2">PLAY</button></div><p class="hint2">Same 3 missions for every player today. ${d.done.length>=3?`<b>All three complete · +${nb} collected.</b> Streak: ${stk} 🔥 — new missions tomorrow (streak bonus goes up to +200).`:`Finish all three for <b>+${nb}</b>. Streak: ${stk} 🔥 — come back tomorrow to grow it (up to +200).`}</p>`+ms.map((m,i)=>{const done=d.done.includes(m.id);
+  const stk=d.streak;body.innerHTML=`<div class="dm feat"><span style="font-size:30px">📺</span><div><b>TODAY'S HEADLINE: One TV. Two Cameras.</b><small>One drop. Two cameras. Make tomorrow's headline.</small><em>${Object.keys((SAVE.pz&&SAVE.pz.found)||{}).length} of 2 headlines found</em></div><button id="d-tv2">PLAY</button></div><p class="hint2">Same 3 missions for every player today. ${!d.left?`<b>All three complete${d.paid?` · +${d.paid} collected`:''}.</b> Streak: ${stk} 🔥 — new missions tomorrow (streak bonus goes up to +200).`:`Finish all three for <b>+${d.offer}</b>. Streak: ${stk} 🔥 — come back tomorrow to grow it (up to +200).`}</p>`+ms.map((m,i)=>{const done=d.has(m.k);
    return `<div class="dm${done?' done':''}"><span class="cp" data-c="${m.char}"></span><div><b>${m.name}</b><small>${m.desc} · vs ${CHARS[m.char].name} · ${ARENAS.find(a=>a.id===m.arena).name}</small><em>${done?'✓ DONE · +60 claimed':'Reward: +60 VOTES'}</em></div><button data-d="${i}">${done?'PLAY AGAIN':'PLAY'}</button></div>`;}).join('');
   $('#d-tv2').onclick=()=>{logEv('pilot_open',{from:'daily'});startPilot();};
   body.querySelectorAll('.cp').forEach(s=>s.appendChild(miniPortrait(s.dataset.c)));body.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.d];launch({mode:'daily',lv:m,char:m.char,arena:m.arena});});},
@@ -2437,7 +2462,7 @@ function briefing(l,go,mode,who){const el=$('#pause'),o=objText(l),first=!SAVE.s
     <div class="bgrid"><div><b>GOAL</b><span class="bg1"></span></div><div><b>TOOLS</b><span class="bg2"></span></div><div><b>TIME</b><span class="bg3"></span></div><div><b>IF YOU FAIL</b><span class="bg4"></span></div></div>
     ${l.stars&&l.stars.length?`<div class="rhint"><b style="font-size:12px">STARS</b>${l.stars.map(k=>`<span>☆ ${STAR[k].l({weap:0,items:0,smashed:0,n:19,best:0,misses:0,cams:0}).replace(/\s*\([^)]*\)$/,'')}</span>`).join('')}</div>`:''}
     ${bz?`<div class="bonusrow">🏅 BONUS RULE: ${BONUS[bz].l.replace('Bonus: ','')}${SAVE.bonus[l.id]?' · Medal earned':''}</div>`:''}${l.type==='smash'?(SAVE.pbs&&SAVE.pbs[l.id]&&SAVE.pbs[l.id].n>0?`<p class="explain">Your best: <b>${SAVE.pbs[l.id].n} smashed</b> (last one at ${SAVE.pbs[l.id].t.toFixed(1)} s)</p>`:''):pb?`<p class="explain">${l.type==='combo'?'Best time to '+l.n+'×':'Your best'}: <b>${pb.toFixed(1)} s</b></p>`:''}${wk&&!(l.allow&&!l.allow.includes(wk))?`<p class="explain">Weak spot: <b>${TOOL_NAME[wk]}</b> does 1.5× damage.</p>`:''}
-    ${first?`<p class="explain"><b>EGO</b> is their health this round.${mode==='campaign'?' <b>APPROVAL</b> drops 20% for every mission you clear.':''} <b>VOTES</b> are your currency for the Shop.</p>`:''}
+    ${first?`<p class="explain">${l.type==='ko'||l.type==='gauntlet'?'<b>EGO</b> is their health this round.':''}${mode==='campaign'?' <b>APPROVAL</b> drops 20% for every mission you clear.':''} <b>VOTES</b> are your currency for the Shop.</p>`:''}
     <div class="pbtns"><button id="b-go">START</button><button id="b-no">BACK</button></div></div>`;
   el.querySelector('.brief').textContent=l.desc;el.querySelector('.bg1').textContent=o.goal;el.querySelector('.bg2').textContent=o.tools;el.querySelector('.bg3').textContent=o.time;el.querySelector('.bg4').textContent=o.fail;
   el.classList.remove('hide');setInert();$('#b-go').onclick=()=>{el.classList.add('hide');restorePause();go();};$('#b-no').onclick=()=>{el.classList.add('hide');restorePause();setInert();};$('#b-go').focus();}
@@ -2456,7 +2481,7 @@ resize();build();goHome();{const fr=chalFromHash();if(pilotFromHash()){logEv('pi
 if(/#office\b/.test(location.hash))OfficeUI.open({SFX,asset,logEv,toast,copyLog});
 addEventListener('hashchange',()=>{if(/#office\b/.test(location.hash))OfficeUI.open({SFX,asset,logEv,toast,copyLog});});
 if(location.hash==='#capitol') $('#go').click();
-window.PP={dailyPlan,dailyState,JUNK_LV,TUT_LV,DAILY_POOL,BONUS,bonusOf,get FLOOR(){return FLOOR},get CAM(){return CAM},start:startRound,CAMPAIGN,FINALE,RAGE_LV,get LV(){return LV},get RT(){return RT},SAVE,dailyMissions,finishRound,get W(){return W},G,get B(){return B},get P(){return P},get OBJ(){return OBJ},use,setTool:t=>{tool=t;},step,build,
+window.PP={dailyPlan,dailyState,dailyClaim,JUNK_LV,TUT_LV,DAILY_POOL,BONUS,bonusOf,get FLOOR(){return FLOOR},get CAM(){return CAM},start:startRound,CAMPAIGN,FINALE,RAGE_LV,get LV(){return LV},get RT(){return RT},SAVE,dailyMissions,finishRound,get W(){return W},G,get B(){return B},get P(){return P},get OBJ(){return OBJ},use,setTool:t=>{tool=t;},step,build,
   pick:(id,ar)=>{MODE='quick';CH=CHARS[id];ARENA=ar;$('#go').disabled=false;$('#go').click();}};
 Object.defineProperty(window.PP,'PZ',{get(){return PZ}});Object.defineProperty(window.PP,'ST',{get(){return ST}});Object.assign(window.PP,{startPilot,pilotDrop,pzZone,startChallenge,chalVerdict,chalDec,chalEnc,openChalShare,openChalIntro});
 })();
