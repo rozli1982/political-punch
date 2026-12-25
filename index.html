@@ -74,7 +74,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-a
 #toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:80;background:#14101f;border:2px solid #ffcc33;border-radius:14px;padding:10px 16px;font-weight:900;box-shadow:0 8px 20px #000a}
 #mission{display:flex;justify-content:center;align-items:center;gap:10px;font:900 12px/15px system-ui;background:#2a1f55;color:#ffd23f;padding:2px 8px;flex:none;height:34px;box-sizing:border-box;overflow:hidden;text-align:center}
 .news{background:#f3ead6!important;color:#1b1b1b;border-color:#1b1b1b!important}.news .mast{font:900 30px Georgia,serif;letter-spacing:1px}.news .dline{display:flex;justify-content:space-between;border-top:2px solid #1b1b1b;border-bottom:2px solid #1b1b1b;font:700 10px Georgia,serif;padding:2px 0;margin:4px 0 6px}.news .dline b{color:#d62828}
-.news .bn{background:#d62828;color:#fff;font:900 14px Impact,'Arial Black',sans-serif;letter-spacing:1px;padding:3px}.news .hl{font:900 22px/1.1 Impact,'Arial Black',sans-serif;margin:8px 0 4px}.news .sb{font:italic 700 13px Georgia,serif;color:#333}
+.news .bn{background:#d62828;color:#fff;font:900 14px Impact,'Arial Black',sans-serif;letter-spacing:1px;padding:3px}.news .hl{font:900 22px/1.1 Impact,'Arial Black',sans-serif;margin:8px 0 4px}.news .sb{font:italic 700 13px Georgia,serif;color:#333}.news .koq{font:900 14px/1.2 system-ui,sans-serif;color:#b3202a;margin-top:3px}
 .news .rstars{color:#c9c0a8}.news .rhint{color:#555}.news .rhint .ok{color:#178a3c}.news .rstats div{background:#e6dcc4}.news .rstats b{color:#111}.news .rstats span{color:#555}.news .rew{font-weight:900;color:#a36b00;margin:6px 0}
 .news .rbtns{flex-wrap:wrap}.news .rbtns button{flex:1 1 40%}#r-share{background:#2f6fd6;color:#fff}#r-next{background:#4cd964;color:#14101f;order:-1;flex:1 1 100%!important;min-height:56px;font-size:21px}.aprl{margin:6px 0 2px;padding:6px 8px;border-radius:8px;background:#fff3c4;color:#14101f;font:800 14px system-ui;text-align:center}.rdet{margin:6px 0}.rdet summary{cursor:pointer;font:800 13px system-ui;color:#555;padding:4px 0}
 .brief{color:#ddd;font-size:14px}
@@ -474,72 +474,56 @@ const INK='#14101f';
 const CHARS={
   trumpet:{name:'Donald Trumpet',team:'R',skin:'#f4a35c',skin2:'#d9793a',skinHi:'#ffc88f',goggle:'#fcd9b0',hair:'swoop',hairC:['#fff0b3','#f3cc55','#c2922a'],
     suit:'#1b2540',suit2:'#2d3d66',tie:'#d62828',tieLong:1,brow:'#eac35c',iris:'#5b86c4',gag:'dollars',face:'pout',voice:[105,180],R:54,
-    lines:['Sad!','Fake punch! Totally fake!','I\'ll sue! I\'ll sue!','What a #@$%ing disgrace!','Nobody gets punched better than me!','Not the hair! NOT THE HAIR!',
-      'Tremendous pain. The best pain.','Son of a #@$%!','Witch hunt! Total witch hunt!','Believe me, that hurt!','My lawyers will hear about this!','#@$%! Very unfair!'],
-    koLine:'This is a #@$%ing rigged fight!',
-    taunts:['You punch like a loser!','Nobody can touch me. Nobody!','Look at these hands. Beautiful hands.','Is that all you got? Weak!']},
+    lines:['Sad!','Fake punch! Totally fake!','I\'ll sue! I\'ll sue!','Nobody gets punched better than me!','Tremendous pain. The best pain.','Witch hunt! Total witch hunt!','Believe me, that hurt!','My lawyers will hear about this!'],
+    koLine:'I won the first half.',
+    taunts:['Nobody can touch me. Nobody!','Look at these hands. Beautiful hands.']},
   byeden:{name:'Joe Bye-den',team:'D',skin:'#f0c4a0',skin2:'#d29a76',skinHi:'#ffe2cb',hair:'thin',hairC:['#ffffff','#ececf2','#aeb2c2'],
     suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#ececf2',iris:'#6f93bd',gag:'icecream',shades:1,face:'grin',voice:[150,240],R:52,
-    lines:['Come on, man!','Here\'s the deal— OW!','Malarkey! Pure malarkey!','What the #@$%, Jack?!','Not a joke! Not a joke!','My aviators!',
-      'Son of a #@$%!','I\'ll take you behind the gym!','That\'s a bunch of #@$%!','Folks, that hurt!','My ice cream! MY ICE CREAM!'],
-    koLine:'Folks... I\'m gonna lie down. #@$%!',
-    taunts:['Here\'s the deal, Jack!','C\'mon, man, give it a shot!','Want some ice cream, pal?','No malarkey, just punch!']},
+    lines:['Come on, man!','Here\'s the deal— OW!','Malarkey! Pure malarkey!','Not a joke! Not a joke!'],
+    koLine:'Make mine a double scoop.',
+    taunts:['Here\'s the deal, Jack!','Want some ice cream, pal?']},
   kamala:{name:'Kamala Harr-Harr',team:'D',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[190,300],gagLabel:'Pearls lost',itemW:44,gagOnly:['item3'],pearls:1,
-    lines:['Ha! That\'s not funny! ...HA HA!','What the #@$%?!','We did NOT see that coming!','#@$%! My pearls!','Not the pearls! NOT THE PEARLS!','Ha-ha... OW!',
-      'That is NOT a laughing matter! HA!','Let me be clear: #@$% that hurt!','Ow-ow-ow, HA!','Excuse me, I\'m speaking!','#@$%ing rude!','Unburdened by that hit! OW!'],
-    koLine:'HA... ha... #@$%...',taunts:['Is that all? HA HA HA!','Come on, I\'m right here! HA!','You call that a punch? HA!','What can be, unburdened by aim!']},
+    lines:['Ha! That\'s not funny! ...HA HA!','Ha-ha... OW!','That is NOT a laughing matter! HA!','Ow-ow-ow, HA!','Excuse me, I\'m speaking!','Unburdened by that hit! OW!'],
+    koLine:'Let\'s skip the encore.',taunts:['Is that all? HA HA HA!','Come on, I\'m right here! HA!','You call that a punch? HA!','What can be, unburdened by aim!']},
   deslamtis:{name:'Ron DeSlamtis',team:'R',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[120,200],gagLabel:'Florida souvenirs dropped',itemW:46,gagOnly:['item2','item3'],
-    lines:['#@$%! My oranges!','That was totally unfair!','Watch the boots! WATCH THE BOOTS!','Florida will remember this!','#@$%ing outrageous!','These boots were made for... OW!',
-      'Ow! Ow! OW!','That hurt, pal!','Son of a #@$%!','Stop! I\'m governing!','Where punches go to DIE... ow!','Get off my lawn!'],
-    koLine:'My... boots... #@$%!',taunts:['Come at me, I\'ve got boots!','Is that your best shot?','Swing harder, pal!','Free state, free punch. Go!']},
+    lines:['Florida will remember this!','These boots were made for... OW!','Stop! I\'m governing!','Where punches go to DIE... ow!'],
+    koLine:'Florida requests a rain check.',taunts:['Come at me, I\'ve got boots!','Free state, free punch. Go!']},
   bruise:{name:'Ted Bruise',team:'R',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#c0392b',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',itemW:44,voice:[115,190],gagLabel:'Index cards dropped',
-    lines:['Point of order! OW!','That is NOT in the rules!','I object! Strongly!','Rebuttal... incoming... OW!','#@$%! My notes!','Time! I need more time!',
-      'You call that a debate?','Ow! Ow! Filibuster!','That violates procedure!','Son of a #@$%!','My cue cards!','Yield the floor! OW!'],
-    koLine:'I... yield... #@$%...',taunts:['I\'ve debated tougher!','Is that your opening statement?','Swing again, counselor!','Objection: weak!']},
+    lines:['Point of order! OW!','I object! Strongly!','Rebuttal... incoming... OW!','Ow! Ow! Filibuster!','That violates procedure!','Yield the floor! OW!'],
+    koLine:'I yield to the floor.',taunts:['Is that your opening statement?','Swing again, counselor!','Objection: weak!']},
   fence:{name:'Mike Fence',team:'R',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#c0392b',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',itemW:44,tie:'#2f6fd6',voice:[105,170],gagLabel:'Milk spilled',
-    lines:['Oh, my goodness!','Heavens to Betsy!','That was uncalled for, friend.','Let\'s all calm down... OW!','Golly, that smarts!','Now that is just rude!',
-      'Mercy me!','Please, sir, stop!','Oh, fudge!','My stars!','I must respectfully... OW!','Not the picket fence!'],
-    koLine:'Golly... gee... #@$%...',taunts:['Is that all, friend?','Bless your heart, try again.','Calm and collected over here.','Go ahead, I\'ll wait.']},
+    lines:['Oh, fudge!'],
+    koLine:'I\'ll see myself out.',taunts:['Bless your heart, try again.','Go ahead, I\'ll wait.']},
   hailstorm:{name:'Nikki Hailstorm',team:'R',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#c0392b',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',itemW:44,suit:'#1f4fb8',suit2:'#3a6fe0',tie:'#ffffff',voice:[190,290],gagLabel:'Hailstones dropped',
-    lines:['Excuse me?!','Not cool. Not cool at all!','That is a #@$% low blow!','I will NOT be lectured! OW!','You did NOT just do that!','Storm\'s coming, pal!',
-      'Ow! Unbelievable!','Watch the pantsuit!','That\'s going in my memoir!','Seriously?!','#@$%ing outrageous!','Hey, I\'m polling here!'],
-    koLine:'Forecast... cloudy... #@$%...',taunts:['Bring it on!','Is that the best you\'ve got?','I\'ve weathered worse!','Come on, make it rain!']},
+    lines:['Not cool. Not cool at all!','Storm\'s coming, pal!','That\'s going in my memoir!','Hey, I\'m polling here!'],
+    koLine:'Forecast updated. I was wrong.',taunts:['I\'ve weathered worse!','Come on, make it rain!']},
   dance:{name:'J.D. Dance',team:'R',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#c0392b',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',itemW:44,voice:[110,180],gagLabel:'Cushions dropped',
-    lines:['Hey! Not cool!','That\'s gonna leave a mark!','I wrote a book about this... OW!','#@$%! My cushion!','Excuse you!','Ow, my dancing feet!',
-      'Hillbilly... OW!','Stop! I\'m serious!','That was totally weird!','Son of a #@$%!','Not on the couch!','I\'m running mate material! OW!'],
-    koLine:'Couch... time... #@$%...',taunts:['That all you got?','I\'m dead serious. Try again.','Come at me!','Show me your moves!']},
+    lines:['I wrote a book about this... OW!','That was totally weird!','I\'m running mate material! OW!'],
+    koLine:'That chapter needs a rewrite.',taunts:['Show me your moves!']},
   boris:{name:'Boris Mopson',headDrop:.085,team:'I',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[115,190],gagLabel:'Hair tufts lost',itemW:46,
-    lines:['Crikey! What the #@$%?!','Oh, cripes!','Get it done... OW!','Bit of a kerfuffle!','Not the hair! Well, actually, fine.','Whiff-whaff! OW!',
-      '#@$%ing marvellous!','Steady on, old bean!','Absolute shambles!','Ooh, that smarts!','Cor blimey!','Dash it all to #@$%!'],
-    koLine:'Jolly good... #@$%...',taunts:['Come on then, old chap!','Is that all, sunshine?','Have at you!','Tally-ho! Give it a whack!']},
+    lines:['Absolute shambles!'],
+    koLine:'Exactly as planned. More or less.',taunts:[]},
   macaron:{name:'Manu Macaron',team:'I',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[130,215],gagLabel:'Macarons dropped',itemW:36,
-    lines:['Oh, the outrage!','#@$%! I mean... good evening!','Not the suit!','How dare you!','This is impossible!','Ooh la la... OW!',
-      'My macarons! NO!','That was my last macaron!','So rude!','Ow, ow, ow!','I am the president... of PAIN!','Magnificent hit... OW!'],
-    koLine:'Farewell... #@$%...',taunts:['On guard, my friend!','Is that all?','Go on, hit me!','You hit like a croissant!']},
+    lines:['Ooh la la... OW!'],
+    koLine:'Send my compliments to the floor.',taunts:['You hit like a croissant!']},
   barack:{name:'Barack O\'Drama',team:'D',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[105,175],gagLabel:'Mics dropped',itemW:46,
-    lines:['Let me be clear... OW!','Uh... that was... #@$%!','Not cool, man. Not cool.','Yes we... can\'t... OW!','Hope! I hope that stops!','Folks, that hurt.',
-      '#@$%! My mic!','Hold up, hold up!','Change... my mind... OW!','Come on now!','Real talk: #@$%!','Okay, okay, OKAY!'],
-    koLine:'O\'Drama out. #@$%.',taunts:['Is that all you got?','Yes you can... try harder.','Bring it, my friend.','Mic check... one, two... swing!']},
+    lines:[],
+    koLine:'O\'Drama out.',taunts:[]},
   hillary:{name:'Hillary Clipton',team:'D',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[170,260],gagLabel:'Papers lost',itemW:44,
-    lines:['What difference does it make?! OW!','#@$%! My papers!','That is deplorable!','I\'m with... OUCH!','Delete that punch!','Stronger together... OW!',
-      'Excuse me?!','#@$%ing unbelievable!','Not the pantsuit!','I have a plan for you!','Ouch, ouch, OUCH!','Basket of #@$%!'],
-    koLine:'I... concede... #@$%!',taunts:['Bring it on!','Is that your best shot?','I\'ve seen worse. Much worse.','Let\'s debate that punch!']},
+    lines:['Delete that punch!'],
+    koLine:'Let\'s table this.',taunts:['I\'ve seen worse. Much worse.']},
   bernie:{name:'Bernie Sandpaper',team:'D',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[120,210],gagLabel:'Mittens lost',itemW:46,torsoW:150,
-    lines:['Enough is ENOUGH!','Once again... OW!','The top one percent of punches!','#@$%! My mittens!','I am once again asking you to STOP!','This is a rigged system!',
-      'Ow! Ow! OW!','#@$%ing billionaires!','We need a revolution... of NO PUNCHING!','Hold on, hold on!','Not the parka!','Let me finish! OW!'],
-    koLine:'I am once again... lying down. #@$%.',taunts:['I am once again asking you to try!','Is that all you got?','Come on, feel the burn!','Let\'s go, my friend!']},
+    lines:['Enough is ENOUGH!','Once again... OW!','The top one percent of punches!','I am once again asking you to STOP!','This is a rigged system!','Ow! Ow! OW!','Hold on, hold on!'],
+    koLine:'Once again, I\'m on the floor.',taunts:['I am once again asking you to try!','Come on, feel the burn!']},
   justin:{name:'Justin Truedough',team:'I',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[125,205],gagLabel:'Canadian souvenirs dropped',itemW:44,
-    lines:['Sorry! Wait, why am I sorry?!','Oh, come on, eh?!','#@$%! My spare socks!','That\'s not very Canadian!','Ow, buddy!','Sorry, sorry... OW!',
-      'Not the hair, eh!','#@$%ing hoser!','Real change... OW!','Eh?! EH?!','Maple-flavored pain!','Easy there, bud!'],
-    koLine:'Sorry... eh... #@$%.',taunts:['Come on, eh!','Is that all, buddy?','Sorry, was that a punch?','Nice socks, right?']},
+    lines:['Sorry! Wait, why am I sorry?!','Oh, come on, eh?!','That\'s not very Canadian!','Sorry, sorry... OW!','Real change... OW!','Eh?! EH?!','Maple-flavored pain!'],
+    koLine:'Sorry about the floor.',taunts:['Come on, eh!','Sorry, was that a punch?']},
   keir:{name:'Keir Starman',team:'I',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[115,185],gagLabel:'Teacups broken',itemW:44,
-    lines:['I say, that\'s quite enough!','#@$%! My tea!','Rather uncivil!','Order! ORDER!','That is not in the manifesto!','Oh, for #@$%\'s sake!',
-      'Most irregular!','Ow. Ow. Noted.','Let me be absolutely clear: OW!','Splendid... not!','Ruddy hell!','My cup of tea! Ruined!'],
-    koLine:'Right... I\'ll sit this one out. #@$%.',taunts:['Is that all? Very well.','Do carry on.','I\'ve had worse in Parliament.','Shall we, then?']},
+    lines:['Rather uncivil!','Order! ORDER!','That is not in the manifesto!','Most irregular!','Ow. Ow. Noted.','Let me be absolutely clear: OW!','Ruddy hell!'],
+    koLine:'Meeting adjourned.',taunts:['Is that all? Very well.','Do carry on.','I\'ve had worse in Parliament.']},
   giorgia:{name:'Giorgia Melonia',team:'I',skin:'#e8b48a',skin2:'#c98d63',skinHi:'#ffd9bb',hair:'thin',hairC:['#5a4030','#3e2a1e','#2a1a10'],suit:'#243250',suit2:'#38507e',tie:'#2f6fd6',brow:'#4a3020',iris:'#6f93bd',face:'grin',R:54,gag:'items',voice:[180,290],gagLabel:'Espressos spilled',itemW:42,
-    lines:['Oh, come ON!','Enough! ENOUGH!','Not the espresso!','What the #@$%?!','Ouch! That was awful!','You spilled my coffee!',
-      '#@$%! Unbelievable!','Are you crazy?!','Oh, please!','This is a disaster!','Stop it, now!','Watch the hair!'],
-    koLine:'Goodbye... #@$%.',taunts:['Come on, then!','Is that all?','Oh, give me a break!','You hit like spaghetti!']}
+    lines:['Enough! ENOUGH!'],
+    koLine:'I\'m switching to decaf.',taunts:['You hit like spaghetti!']}
 };
 const LOCKED={
   R:['Marco Ruby-O','Bobby Kennedunk'],
@@ -626,19 +610,21 @@ function doChain(q){const n=q.n+1;
   if(RT&&!RT.done)RT.chainMax=Math.max(RT.chainMax||0,n);
   const txt='CHAIN REACTION '+n+'×!',col=n>=3?'#ff6b6b':'#ffd23f';if(G.burstFx&&FX.includes(G.burstFx)){Object.assign(G.burstFx,{text:txt,col,t:0,x:CAM+W/2,y:130});}else{G.burstFx={k:'word',text:txt,x:CAM+W/2,y:130,t:0,life:1.2,rot:(Math.random()-.5)*.15,col};G.burstT=G.t;FX.push(G.burstFx);}if(n>=3)G.shake=Math.min(24,G.shake+8);}
 // ---------- HIDING (character behavior) ----------
+// [taking cover, cover broken]. null = stay quiet: the line would name something that is not on screen.
 const HIDE_LINES={trumpet:["Best cover in the room.","*"],byeden:["Here's the deal: this is my office now.","Come on, man!"],kamala:["Hold for applause.","Who hit mute?"],
-  deslamtis:["Hiding is a winning strategy!","Not my campaign furniture!"],bruise:["Just one more chapter.","Who skipped the ending?"],fence:["Let's all calm down. From over here.","Please, this is very impolite."],
-  hailstorm:["Taking cover. Like a pro.","Unacceptable!"],dance:["I'll take the round one.","They're all round?"],boris:["Crikey! Strategic retreat!","Oh, cripes!"],macaron:["A perfectly balanced plan.","There goes dessert."],
-  barack:["Let me be clear: I'm taking cover.","Now hold on a second."],hillary:["I have a backup.","That was the backup."],bernie:["This chair is occupied.","I stand corrected."],
-  justin:["You can't see my socks.","Okay, one sock."],keir:["I'll take that under review.","That's not in the manifesto!"],giorgia:["I have time.","I had time."]};
+  deslamtis:["Hiding is a winning strategy!",()=>ARENA==='rally'?"Not my campaign furniture!":null],bruise:[null,null],fence:["Let's all calm down. From over here.","Please, this is very impolite."],
+  hailstorm:["Taking cover. Like a pro.","Unacceptable!"],dance:[null,null],boris:["Crikey! Strategic retreat!","Oh, cripes!"],macaron:["A perfectly balanced plan.",null],
+  barack:[null,null],hillary:["I have a backup.","That was the backup.","So much for Plan B."],bernie:[b=>/chair/.test(b.t)?"This chair is occupied.":null,"I stand corrected."],
+  justin:[null,null],keir:["I'll take that under review.","That's not in the manifesto!"],giorgia:["I have time.","I had time."]};
+const hideLine=(i,b)=>{let t=(HIDE_LINES[CID()]||[])[i];if(typeof t==='function')t=t(b);if(t!=='*')return t||null;const nm=brkName(b.t);
+  return['podium','desk','news desk','shelf','fridge','printer','vending','whiteboard','teleprompter'].some(x=>nm.includes(x))?'I barely knew that '+nm+'.':'Never liked it anyway.';};
 function hideOK(){return hasRoom()&&G.brk&&RT&&!RT.done&&!RT.won&&MODE!=='tutorial'&&MODE!=='junk'&&!throwOnly()&&!(LV&&['target','combo','catch','twofer','gauntlet'].includes(LV.type));}
 function tryHide(){if(G.hidDone||G.hide||!hideOK()||G.ctrl<1||grab||G.hp>G.hpMax*.5||G.hp<=0)return;const hx=(B.hipL.x+B.hipR.x)/2;
   const pool=G.brk.filter(b=>!b.broken&&!b.back&&!b.wall&&b.h>=90),wide=pool.filter(b=>b.w>=70),cand=(wide.length?wide:pool).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];if(!cand)return;
-  G.hidDone=1;G.hide={b:cand,t:G.t};logEv('hide',{ch:CID(),cover:cand.t});G.camHold=0;const L=HIDE_LINES[CID()]||["You can't see me!","Hey! That was my cover!"];G.speechCd=0;say([L[0]]);
+  G.hidDone=1;G.hide={b:cand,t:G.t};logEv('hide',{ch:CID(),cover:cand.t});G.camHold=0;if(CID()!=='hillary'||hScene()==='cover'){const t=hideLine(0,cand);if(t&&joke('cover',t))G.sceneDone=1;}
   FX.push({k:'word',text:'HIDING BEHIND THE '+brkName(cand.t).toUpperCase()+'!',x:cand.x,y:FLOOR-cand.h-60,t:0,life:1.6,rot:0,col:'#7cf',small:1});}
-function hideEnd(flushed){const h=G.hide;if(!h)return;G.hide=null;const L=HIDE_LINES[CID()]||["","Hey! That was my cover!"];
-  if(flushed){G.stun=Math.max(G.stun,1.2);G.ctrl=0;G.speechCd=0;const nm=brkName(h.b.t);say([L[1]==='*'?(['podium','desk','news desk','shelf','fridge','printer','vending','whiteboard','teleprompter'].some(x=>nm.includes(x))?'I barely knew that '+nm+'.':'Never liked it anyway.'):L[1]]);FX.push({k:'word',text:'NOWHERE TO HIDE!',x:CAM+W/2,y:200,t:0,life:1.4,rot:-.06,col:'#ffd23f'});if(RT&&!RT.done)RT.flushed=h.b.t;}
-  else if(G.speechCd<=0)say(CH.taunts);}
+function hideEnd(flushed){const h=G.hide;if(!h)return;G.hide=null;
+  if(flushed){G.stun=Math.max(G.stun,1.2);G.ctrl=0;if(CID()!=='hillary'||hScene()==='cover'){const t=hideLine(1,h.b),alt=(HIDE_LINES[CID()]||[])[2];if(t&&!punchline('cover',t)&&alt)joke('cover',alt);}FX.push({k:'word',text:'NOWHERE TO HIDE!',x:CAM+W/2,y:200,t:0,life:1.4,rot:-.06,col:'#ffd23f'});if(RT&&!RT.done)RT.flushed=h.b.t;}}
 function needN(l){return l.n==='all'?(G.brk?G.brk.length:19):l.n;}
 function breakObj(b,dir){b.broken=1;G.smashed++;G.hint=0;SAVE.totals.smashed++;
   if(RT&&!RT.done)RT.lastBreakT=G.t;
@@ -646,7 +632,7 @@ function breakObj(b,dir){b.broken=1;G.smashed++;G.hint=0;SAVE.totals.smashed++;
   queueChain(b,dir,b.chainN||1);
   if(LV&&LV.type==='smash'&&RT&&!RT.done&&G.smashed===needN(LV))FX.push({k:'word',text:'MISSION SECURED!',x:CAM+W/2,y:140,t:0,life:1.4,rot:-.05,col:'#4cd964'});
   if(LV&&LV.type==='target'&&RT&&!RT.done&&!RT.won&&G.brk.filter(x=>LV.targets.includes(x.t)).every(x=>x.broken)){
-    if(b.t==='podium'){say(['I said off the record!','Is this mic still on?!']);FX.push({k:'word',text:'PODIUM DOWN!',x:b.x,y:FLOOR-170,t:0,life:1.1,rot:-.08,col:'#ffd23f'});}
+    if(b.t==='podium'){joke('podium','I said off the record!');FX.push({k:'word',text:'PODIUM DOWN!',x:b.x,y:FLOOR-170,t:0,life:1.1,rot:-.08,col:'#ffd23f'});}
     const camsLeft=LV.stars&&LV.stars.includes('cams2')&&G.brk.some(x=>x.t==='press_camera'&&!x.broken);
     if(camsLeft){RT.won=1;RT.endT=G.t;RT.rollT=G.t+5;FX.push({k:'word',text:'CAMERAS STILL ROLLING!',x:CAM+W/2,y:200,t:0,life:1.6,rot:0,col:'#ff6b6b',small:1});rollBtn(true);if(RW>W+20){G.wideT=WIDE_T;G.wideFrom=CAM;}}else winSoon(700);}
   if(LV&&LV.type==='smash'&&RT&&!RT.done){const all=G.brk&&G.smashed>=G.brk.length;if(all&&!G.koDone&&(LV.stars||[]).includes('koToo')){if(!RT.koWait){RT.koWait=1;RT.clearT=G.t;G.camHold=0;rollBtn(true);}}else if(all||(LV.endAtN&&G.smashed>=needN(LV))||(!LV.time&&G.smashed>=needN(LV)))winSoon(900);}if(G.brk&&G.brk.length-G.smashed===3)FX.push({k:'word',text:'3 LEFT! LOOK FOR THE GLOW',x:CAM+W/2,y:110,t:0,life:1.6,rot:0,col:'#ffd23f',small:1});if(G.brk&&G.smashed===G.brk.length){setTimeout(()=>{if(!G.over&&(!LV||RT&&RT.koWait&&!RT.done))FX.push({k:'word',text:RT&&RT.koWait?'NOW K.O. THEM FOR ANOTHER ★':'NOW FINISH THE K.O.!',x:CAM+W/2,y:170,t:0,life:2.2,rot:0,col:'#7cf',small:1});FX.push({k:'ko',text:'ROOM WRECKED!',x:CAM+W/2,y:120,t:0,life:2.2});SFX.trumpet&&SFX.trumpet();SFX.ooh();G.shake=18;G.flash=1;},250);}const d=BRK[b.t],r=brkRect(b),cx=b.x,cy=(r.y0+r.y1)/2;
@@ -761,8 +747,9 @@ function build(){
   st('shL','haL',{min:1,k:.55});st('shR','haR',{min:1,k:.55});
   st('hipL','ftL',{min:1,k:.6});st('hipR','ftR',{min:1,k:.6});
   st('ftL','ftR',{min:1,k:.5});st('knL','knR',{min:1,k:.6});
-  Object.assign(G,{winds:0,banked:0,used:{},lastTool:null,same:0,lastBat:-9,mess:[],smashed:0,cracks:[],hp:100,hpShow:100,over:0,overT:0,shown:0,slow:0,best:0,cash:0,cones:0,start:G.t,stun:0,ctrl:1,rx:null,dizzy:0,hurt:0,ko:0,hits:0,combo:0,lastHit:-9,speech:null,speechCd:0,shake:0,hint:1,
-    lock:0,freeze:0,zoom:0,zx:RW/2,zy:FLOOR-200,flash:0,taunt:0,tauntT:4,has:{cone:CH.gag==='icecream',shades:!!CH.shades},coneT:0,shadesT:0,koDone:0,koReal:0,tvHits:0,ballDone:0,kz:0,kzT:0,koName:'',itemHits:0,misses:0,burstT:-9,burstFx:null,wideT:0,camHold:0,cd:0,chainQ:[],hide:null,hidDone:0,dodges:0});
+  {const id=CID();ROUNDS[id]=(ROUNDS[id]||0)+1;}
+  Object.assign(G,{winds:0,banked:0,used:{},lastTool:null,same:0,lastBat:-9,mess:[],smashed:0,cracks:[],hp:100,hpShow:100,over:0,overT:0,shown:0,slow:0,best:0,cash:0,cones:0,start:G.t,stun:0,ctrl:1,rx:null,dizzy:0,hurt:0,ko:0,hits:0,combo:0,lastHit:-9,speech:null,koQuote:'',scene:'',sceneDone:0,paperT:0,paperH:0,shake:0,hint:1,
+    lock:0,freeze:0,zoom:0,zx:RW/2,zy:FLOOR-200,flash:0,taunt:0,tauntT:8,has:{cone:CH.gag==='icecream',shades:!!CH.shades},coneT:0,shadesT:0,koDone:0,koReal:0,tvHits:0,ballDone:0,kz:0,kzT:0,koName:'',itemHits:0,misses:0,burstT:-9,burstFx:null,wideT:0,camHold:0,cd:0,chainQ:[],hide:null,hidDone:0,dodges:0});
   G.hpMax=160*((LV&&LV.hpx)||1);G.hp=G.hpShow=G.hpMax;G.readyAt=0;G.cdLen=0;
 }
 
@@ -800,12 +787,8 @@ const SFX={
   splat(){noise(.18,'lowpass',700,1,.6);tone('sine',220,80,.15,.3);},
   ooh(){noise(.9,'bandpass',380,6,.22,.05,260);noise(.9,'bandpass',600,6,.12,.05,420);},
   trumpet(){tone('sawtooth',233,220,.18,.12);tone('sawtooth',233,150,.45,.12,.2);},
-  bleep(d=.32,delay=0){tone('sine',1000,1000,d,.22,delay);}
 };
-function mumble(text){if(muted)return;const parts=text.split('#@$%');let t=0;const [lo,hi]=CH.voice;
-  parts.forEach((seg2,i)=>{const syl=Math.min(7,Math.ceil(seg2.replace(/[^a-z]/gi,'').length/3));
-    for(let k=0;k<syl;k++){const f=lo+Math.random()*(hi-lo);tone('square',f,f*(.8+Math.random()*.5),.07,.07,t);t+=.085;}
-    if(i<parts.length-1){SFX.bleep(.34,t);t+=.38;}});}
+
 
 /* ================= TOOLS ================= */
 const TOOLS={
@@ -816,11 +799,40 @@ const TOOLS={
   slipper:{dmg:4,force:18,up:.15,spread:60,dizzy:12,stun:.3,words:['FLAP!','BOINK!','FLIP-FLOP!'],snd:'slipper'},
   tv:{dmg:20,force:44,up:-.9,spread:110,dizzy:40,stun:1.5,words:['CRASH!','BREAKING NEWS!','KA-BOOM!'],snd:'tv'}
 };
-let lastLine='';
 function center(){return{x:(B.shL.x+B.shR.x+B.hipL.x+B.hipR.x)/4,y:(B.shL.y+B.shR.y+B.hipL.y+B.hipR.y)/4};}
 function nearest(x,y,reach,headBias){let best=null,bd=1e9;for(const p of P){let d=Math.hypot(p.x-x,p.y-y)-p.r;if(headBias&&p===B.head)d-=25;if(d<bd){bd=d;best=p;}}return bd<=reach?best:null;}
 function impulse(x,y,vx,vy,spread){for(const q of P){const d=Math.hypot(q.x-x,q.y-y);const w=Math.max(0,1-d/spread);if(w>0){q.px-=vx*w/Math.sqrt(q.m);q.py-=vy*w/Math.sqrt(q.m);}}}
-function say(list){let i;do{i=(Math.random()*list.length)|0;}while(list.length>1&&list[i]===lastLine);lastLine=list[i];G.speech={text:list[i],t:0,life:2};G.speechCd=1.4;mumble(list[i]);}
+/* One control for every spoken line. A hit never cuts a line short, nothing is queued for later, and any 20 seconds hold two comic moments at most.
+   low = filler (hit reactions, idle talk): only when no moment is recent, so a real event always has room. */
+const JOKES=[],SAID={},ROUNDS={};let LASTJ=null;
+const sayDur=t=>Math.min(5,Math.max(3,1.5+.4*t.trim().split(/\s+/).length));
+function jokeRoom(low){while(JOKES.length&&G.t-JOKES[0]>=20)JOKES.shift();return JOKES.length<(low?1:2);}
+function saidLately(key,n=2){const r=ROUNDS[CID()]||0;return(SAID[CID()]||[]).slice(-3).some(x=>x.k===key&&r-x.r<=n);} // the last three ideas rest for two rounds (filler: one)
+function joke(key,text,o={}){if(G.speech||!text||MODE==='tutorial'||(G.over&&!o.ko)||!jokeRoom(o.low)||(!o.ko&&saidLately(key,o.n)))return false;
+  JOKES.push(G.t);if(!o.ko)(SAID[CID()]=SAID[CID()]||[]).push({k:key,r:ROUNDS[CID()]||0});LASTJ={key,text,t:G.t,g:G.start};G.speech={key,text,t:0,life:sayDur(text)};return true;}
+// Second half of a joke: goes under the first half, which stays put. Both are readable together for 3 seconds or more.
+function punchline(key,text){if(!LASTJ||LASTJ.key!==key||LASTJ.g!==G.start||G.t-LASTJ.t>12||LASTJ.two||G.over)return false;
+  if(G.speech&&G.speech.key!==key)return false;if(!G.speech)G.speech={key,text:LASTJ.text,t:.13,life:0};
+  LASTJ.two=1;const s=G.speech;s.two=text;s.lay=null;s.life=Math.max(s.t+Math.max(3,sayDur(text)),sayDur(s.text+' '+text));return true;}
+// A line has to fit what the player did: no "punch" when they throw, no "try again" before the first hit.
+function lineFits(t){const u=G.used||{};if(/punch/i.test(t)&&G.lastTool!=='punch')return false;if(/swing|whack/i.test(t)&&!u.bat&&!u.punch)return false;if(/hit like/i.test(t)&&!G.hits)return false;
+  return!(/\b(again|try|that)\b/i.test(t)&&!G.hits);}
+function filler(list,idle){const l=(list||[]).filter(t=>lineFits(t)&&!saidLately(t,1));if(!l.length)return false;const t=l[(Math.random()*l.length)|0];return joke(t,t,{low:!idle,n:1});}
+function lastWords(){const q=CH.koLine;if(G.speech&&G.speech.life-G.speech.t<.3)G.speech=null;if(!joke('ko',q,{ko:1})||sayDur(q)>3.5)G.koQuote=q;}
+// First four scenes: a line tied to a prop the player has just knocked loose and can see.
+const SCENES={hillary:{img:'item2'},barack:{img:'item1'},fence:{img:'item2',floor:1},boris:{img:'item3'}};
+let HAIRN=0,HSC='';
+// Hillary's two running jokes take turns: the backup (needs furniture to hide behind) one round, the papers the next.
+function hScene(){if(!G.scene)HSC=G.scene=HSC!=='cover'&&hideOK()&&G.brk.some(b=>!b.broken&&!b.back&&!b.wall&&b.h>=90)?'cover':'papers';return G.scene;}
+function propScene(o){const sc=SCENES[CID()];if(!sc||o.seen||o.img!==sc.img||o.wait>0||G.over)return;const vis=o.x>CAM+14&&o.x<CAM+W-14&&o.y>20&&o.life>2;
+  if(sc.floor){if(o.y<FLOOR-8)return;o.seen=1;for(let i=0;i<12;i++){const v=2+Math.random()*4;FX.push({k:'drop',x:o.x,y:FLOOR-8,vx:(Math.random()-.5)*2*v,vy:-1-Math.random()*4,col:i%3?'#fff':'#e8eef6',t:0,life:.7,r:3+Math.random()*4});}SFX.splat();}
+  else{if(o.life>5.7||!vis)return;o.seen=1;}
+  if(!vis)return;let ok=0;const id=CID();
+  if(id==='barack')ok=joke('mic',"That's usually my move.");
+  else if(id==='fence')ok=joke('milk','I was told not to cry.');
+  else if(id==='boris'){ok=joke('hair',HAIRN%2?'That took hours to mess up.':'Not the hair! Well, actually, fine.');if(ok)HAIRN++;}
+  else if(hScene()==='papers'){if(!G.paperT){ok=joke('papers','I made copies.');if(ok){G.paperT=G.t;G.paperH=G.hits;}}else if(G.t-G.paperT>=2.5&&G.hits>G.paperH)punchline('papers','Those were the copies.');}
+  if(ok)G.sceneDone=1;}
 function toolKeyOf(cfg){for(const k in TOOLS)if(TOOLS[k]===cfg)return k;for(const k in THROWN)if(THROWN[k]===cfg)return k;return null;}
 function react(cfg,p,x,y,dir,mult=1){if(G.hide&&!G.hide.b.broken&&Math.abs((B.hipL.x+B.hipR.x)/2-G.hide.b.x)<G.hide.b.w*.8){mult*=.35;if(G.t-(G.blockFx||-9)>1){G.blockFx=G.t;FX.push({k:'word',text:'BLOCKED! BREAK THE '+brkName(G.hide.b.t).toUpperCase()+'!',x:G.hide.b.x,y:FLOOR-G.hide.b.h-40,t:0,life:.9,rot:0,col:'#7cf',small:1});}}{const k=G.indirect?null:toolKeyOf(cfg);if(RT&&k&&!RT.done){RT.hitW[k]=1;}if(k&&k===weakOf(CH)&&!G.over){mult*=1.5;if(G.t-(G.weakFx||-9)>1.2){G.weakFx=G.t;FX.push({k:'word',text:'WEAK SPOT!',x:B.head.x,y:Math.max(B.head.y-CH.R-60,80),t:0,life:.8,rot:-.1,col:'#ff5ad8',small:1});}}}
   const onHead=p===B.head,f=cfg.force*mult;
@@ -849,21 +861,21 @@ function react(cfg,p,x,y,dir,mult=1){if(G.hide&&!G.hide.b.broken&&Math.abs((B.hi
   if(navigator.vibrate&&SAVE.settings.vib!==false)try{navigator.vibrate(f>25?40:15);}catch(e){}
   gag(p,x,y,dir,f);
   if(G.hp<=0){knockout(dir,x,y);return;}
-  if(G.speechCd<=0&&(Math.random()<.65||f>25))say(CH.lines);
+  if(G.t-G.start>4&&(!SCENES[CID()]||G.sceneDone||G.t-G.start>12)&&Math.random()<.5)filler(CH.lines);
 }
 const koStays=l=>!!l&&(l.koNoEnd||l.type==='smash'||l.type==='target');
 const koRevives=l=>!!l&&['combo','cash','tv','hits','order','catch','twofer'].includes(l.type);
 function knockout(dir,x,y){
   if(koRevives(LV)){G.hp=G.hpMax;G.winds=(G.winds||0)+1;SFX.ooh();G.shake=14;FX.push({k:'word',text:'SECOND WIND! FINISH THE MISSION',x:CAM+W/2,y:150,t:0,life:1.6,rot:0,col:'#7cf',small:1});return;}
   if(koStays(LV)){if(G.koDone)return;G.koDone=1;const kw=RT&&RT.koWait&&!RT.done;G.stun=99;G.ko=99;G.ctrl=0;G.dizzy=160;impulse(B.head.x,B.head.y,dir*30,-14,160);G.shake=18;G.flash=1;
-    FX.push({k:'ko',x:CAM+W/2,y:70,t:0,life:2});SFX.ooh();G.speech={text:CH.koLine||'#@$%!',t:0,life:2.2};mumble(G.speech.text);
+    FX.push({k:'ko',x:CAM+W/2,y:70,t:0,life:2});SFX.ooh();lastWords();
     FX.push({k:'word',text:kw?'ROOM AND K.O.! DONE!':'K.O.! KEEP GOING!',x:CAM+W/2,y:150,t:0,life:1.6,rot:0,col:'#7cf',small:1});if(kw){rollBtn(false);winSoon(1300);}return;}
   if(LV&&LV.boss&&!G.ballDone){G.ballDone=1;FX.push({k:'ball',t:0,life:1.6,dir:B.head.x<CAM+W/2?1:-1,hx:B.head.x,hy:B.head.y});FX.push({k:'word',text:'WRECKING BALL!',x:CAM+W/2,y:175,t:0,life:1.4,rot:-.05,col:'#ffd23f'});}
   G.over=1;G.overT=0;G.slow=eqOn('slowmo')?3:1.9;G.kzT=1;G.koName=CH.name.toUpperCase();G.stun=99;G.ko=99;G.ctrl=0;G.dizzy=160;G.taunt=0;
   impulse(B.head.x,B.head.y,dir*30,-14,160);G.freeze=.12;G.zoom=1;G.zx=x;G.zy=y;G.flash=1;G.shake=22;
   FX.push({k:'ko',x:CAM+W/2,y:70,t:0,life:2.4});
   SFX.ooh();setTimeout(()=>SFX.trumpet&&SFX.trumpet(),250);
-  G.speech={text:CH.koLine||'#@$%!',t:0,life:2.2};mumble(G.speech.text);}
+  lastWords();}
 function updateHud(){{const cd=G.cdLen>0?Math.max(0,(G.readyAt-G.t)/G.cdLen):0,b=document.querySelector('#tools button.on');document.querySelectorAll('#tools button').forEach(x=>x.style.setProperty('--cd',x===b?cd:0));}
 G.hpShow+=(G.hp-G.hpShow)*.15;const v=G.hpShow/(G.hpMax||100),f=$('#egofill');f.style.width=Math.max(0,v*100)+'%';f.style.background=v>.5?'#4cd964':v>.25?'#ffcc33':'#ff3b30';
   const mi=$('#mission');if(LV&&RT&&LV.type!=='tutorial'){mi.classList.remove('hide');mi.textContent=objHud();}else if(RT&&MODE==='quick'){mi.classList.remove('hide');mi.textContent=quickHud();}else mi.classList.add('hide');
@@ -920,7 +932,7 @@ function gag(p,x,y,dir,f){
 function trimBills(){const bills=OBJ.filter(o=>o.k==='bill');if(bills.length>45){const kill=new Set(bills.slice(0,bills.length-45));OBJ=OBJ.filter(o=>!kill.has(o));}}
 function dodgeCheck(name,dir){const tk=TOOLS[name].snd||'x';if(MODE==='tutorial'||G.ctrl<.25||G.ko>0||G.koDone||G.hp<=0||grab||G.lastTool!==tk||(G.same||0)<2)return false;
   G.same=1;G.dodges=(G.dodges||0)+1;G.rx=(G.rx==null?(B.hipL.x+B.hipR.x)/2:G.rx)+dir*85;for(const p of P){p.px-=dir*5;}SFX.whoosh();
-  FX=FX.filter(e=>!(e.k==='word'&&/^SWITCH TOOLS/.test(e.text)));FX.push({k:'word',text:'DODGED! MIX IT UP',x:B.head.x,y:Math.max(B.head.y-CH.R-50,80),t:0,life:.9,rot:0,col:'#7cf',small:1});G.speechCd=0;say(CH.dodge||['Too predictable!','Saw that coming!','Same move again? Really?']);return true;}
+  FX=FX.filter(e=>!(e.k==='word'&&/^SWITCH TOOLS/.test(e.text)));FX.push({k:'word',text:'DODGED! MIX IT UP',x:B.head.x,y:Math.max(B.head.y-CH.R-50,80),t:0,life:.9,rot:0,col:'#7cf',small:1});return true;}
 function strike(w,name){
   if(name==='bat'){if(eqOn('goldbat'))for(let i=0;i<10;i++){const a=Math.random()*6.28,v=3+Math.random()*6;FX.push({k:'spark',x:w.x,y:w.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,t:0,life:.5});}}
   const cfg=TOOLS[name],c=center(),dir=w.x<c.x?1:-1;
@@ -976,12 +988,12 @@ function step(){
   G.kz+=(G.kzT-G.kz)*.06;
   if(G.freeze>0){G.freeze-=DT;return;}
   if(G.stun>0){G.stun=Math.max(0,G.stun-DT);}else if(!grab)G.ctrl=Math.min(1,G.ctrl+DT/.9);
-  G.dizzy=Math.max(0,G.dizzy-DT*9);G.hurt=Math.max(0,G.hurt-DT);G.ko=Math.max(0,G.ko-DT);G.speechCd-=DT;
+  G.dizzy=Math.max(0,G.dizzy-DT*9);G.hurt=Math.max(0,G.hurt-DT);G.ko=Math.max(0,G.ko-DT);
   for(const m of G.mess)m.t+=DT;G.mess=G.mess.filter(m=>m.t<6);
   if(G.speech){G.speech.t+=DT;if(G.speech.t>G.speech.life)G.speech=null;}
-  if(!G.has.cone&&CH.gag==='icecream'){G.coneT-=DT;if(G.coneT<=0&&G.ctrl>.9&&!G.regainC){G.regainC=1;FX.push({k:'regain',it:'cone',t:0,life:.45});setTimeout(()=>{G.has.cone=true;G.regainC=0;SFX.pop();if(G.speechCd<=0)say(['Ahh, my ice cream!','Where was I?']);},450);}}
+  if(!G.has.cone&&CH.gag==='icecream'){G.coneT-=DT;if(G.coneT<=0&&G.ctrl>.9&&!G.regainC){G.regainC=1;FX.push({k:'regain',it:'cone',t:0,life:.45});setTimeout(()=>{G.has.cone=true;G.regainC=0;SFX.pop();joke('cone','Five-second rule.');},450);}}
   if(!G.has.shades&&CH.shades){G.shadesT-=DT;if(G.shadesT<=0&&G.ctrl>.9&&!G.regainS){G.regainS=1;const so=OBJ.find(o=>o.k==='shades');FX.push({k:'regain',it:'glasses',sx:so?so.x:B.head.x+120,sy:so?so.y:FLOOR-20,t:0,life:.45});OBJ=OBJ.filter(o=>o.k!=='shades');setTimeout(()=>{G.has.shades=true;G.regainS=0;SFX.pop();},450);}}
-  if(G.ctrl>=1&&!grab&&G.t-G.lastHit>3){G.tauntT-=DT;if(G.tauntT<=0&&!G.taunt){G.taunt=1.8;G.tauntT=7+Math.random()*4;if(G.speechCd<=0)say(CH.taunts);}}
+  if(G.ctrl>=1&&!grab&&G.t-G.lastHit>3){G.tauntT-=DT;if(G.tauntT<=0&&!G.taunt){G.taunt=1.8;G.tauntT=7+Math.random()*4;filler(CH.taunts,1);}}
   if(G.taunt>0)G.taunt=Math.max(0,G.taunt-DT);
   const grav=1500*DT*DT;
   for(const p of P){let vx=(p.x-p.px)*.992,vy=(p.y-p.py)*.992;const sp=Math.hypot(vx,vy);if(sp>60){vx*=60/sp;vy*=60/sp;}p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+grav;}
@@ -1054,7 +1066,7 @@ function stepObjects(){
     if(o.k==='cone'){
       if(o.y>FLOOR-8){OBJ.push({k:'splat',x:o.x,y:FLOOR-2,life:8,a:0});o.life=0;SFX.splat();FX.push({k:'word',imp:1,text:'SPLAT!',x:o.x,y:FLOOR-50,t:0,life:.6,rot:0,col:'#ffb3d1',small:1});}
       if(o.x<10||o.x>RW-10)o.vx*=-.6;
-    }else if(o.k==='shades'||o.k==='gitem'){
+    }else if(o.k==='shades'||o.k==='gitem'){if(o.k==='gitem'&&!o.seen)propScene(o);
       if(o.y>FLOOR-6){o.y=FLOOR-6;o.vy*=-.3;o.vx*=.6;o.va*=.5;o.a*=.6;}
       if(o.x<16){o.x=16;o.vx=Math.abs(o.vx)*.5;}if(o.x>RW-16){o.x=RW-16;o.vx=-Math.abs(o.vx)*.5;}
     }else if(o.k==='thrown'){
@@ -1241,9 +1253,9 @@ const HEADW=138;function HW(){return HEADW*(eqOn('bighead')?1.35:1);}
 function pickHead(I,st){
   if(st.mode==='ko')return I.head_ko;if(st.mode==='dizzy')return I.head_dizzy;if(st.mode==='hurt')return I.head_hurt;
   const sh=st.shades&&I.head_shades;
-  if(st.taunt&&I.head_taunt)return st.talk>.7?I.head_shout:I.head_taunt;
-  if(st.talk>.45||st.taunt)return sh||!I.head_shades?I.head_shout:I.head_normal;
   if(sh)return I.head_shades;
+  if(st.talk)return I.head_normal; // talking = one calm face, no mouth loop, no blink
+  if(st.taunt&&I.head_taunt)return I.head_taunt;
   if(G.ctrl>.9&&((G.t+.7)%3.9)<.13)return I.head_blink;
   return I.head_normal;
 }
@@ -1320,7 +1332,7 @@ const RIGS={trumpet:{s:.14,k:.5,layers:{torso:[340,234],arm_front:[17,450,125,10
   giorgia:{s:.14,k:.5,layers:{torso:[350,237],arm_front:[28,446,124,120,35],arm_back:[1115,446,136,120,36],leg_front:[345,1014,222,269,213],leg_back:[794,1014,217,269,212],hand_fist:[171,24,299.5,24],hand_open:[139,24,300.5,24],hand_point:[162,24,300.0,24],hand_sig:[145,24,298.5,24],hand_relaxed:[215,24,300.0,24]},
   j:{neck:[799.5,317.5],shF:[400.5,567.5],shB:[1198.5,567.5],elF:[309.5,796.5],elB:[1289.5,796.5],wrF:[102.5,1089.5],wrB:[1496.5,1089.5],hipF:[586.5,1279.5],hipB:[1012.5,1279.5],knF:[573.5,1611.5],knB:[1025.5,1611.5],anF:[530.5,1984.5],anB:[1068.5,1984.5]},sole:190}};
 {const HD={trumpet:0.075,byeden:0.085,deslamtis:0.085,macaron:0.085,barack:0.075,keir:0.085,kamala:0.075,fence:0.055,giorgia:0.05,bernie:0.07,bruise:0.07,dance:0.07};for(const k in HD)CHARS[k].headDrop=HD[k];}
-window.__rigdbg=()=>({faceBox,showNews:(...x)=>showNews(...x),RIGS,SKIN,rigOn,render,cv,setPlay:v=>{playing=v;},CHn:()=>CH,sc:()=>scale*dpr,doChain,RTn:()=>RT,FXn:()=>FX,STn:()=>ST});
+window.__rigdbg=()=>({view:()=>VIEW,faceBox,pickHead,state,sbox:()=>SBOX,jokes:()=>JOKES,showNews:(...x)=>showNews(...x),RIGS,SKIN,rigOn,render,cv,setPlay:v=>{playing=v;},CHn:()=>CH,sc:()=>scale*dpr,doChain,RTn:()=>RT,FXn:()=>FX,STn:()=>ST});
 const RIG_NAMES=['rig_torso','rig_arm_front','rig_arm_back','rig_leg_front','rig_leg_back','rig_hand_fist','rig_hand_open','rig_hand_point','rig_hand_sig'];
 function rigOn(I){return !window.__norig&&CH.rig&&I.rig_torso&&I.rig_torso.complete&&I.rig_torso.naturalWidth>0;}
 function rigMesh(I,R,L,a,b,c){const key='_m_'+L;if(R[key]&&R[key].img===I['rig_'+L])return R[key];const o=R.layers[L],k=R.k,f=p=>({x:(p[0]-o[0])*k,y:(p[1]-o[1])*k});
@@ -1432,7 +1444,7 @@ function drawBody(){
   if(G.has.cone)drawCone(c,B.haR.x,B.haR.y-6,0);
   drawHead(c,B.head.x,B.head.y,headAng(),CH,state());
 }
-function state(){return{mode:(G.ko>0&&G.stun>0)?'ko':G.dizzy>55?'dizzy':G.hurt>0?'hurt':'normal',talk:G.speech?(Math.sin(G.t*28)*.5+.5):0,t:G.t,
+function state(){return{mode:(G.ko>0&&G.stun>0)?'ko':G.dizzy>55?'dizzy':G.hurt>0?'hurt':'normal',talk:!!G.speech,t:G.t,
   look:{x:G.look.x-B.head.x,y:G.look.y-B.head.y},shades:G.has.shades,taunt:G.taunt>0};}
 function drawCone(c,x,y,a){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#e0a45a';c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(-10,-4);c.lineTo(10,-4);c.lineTo(0,22);c.closePath();c.fill();c.stroke();
   c.strokeStyle='rgba(120,70,20,.5)';c.lineWidth=1.5;c.beginPath();c.moveTo(-6,2);c.lineTo(4,12);c.moveTo(6,2);c.lineTo(-4,12);c.stroke();
@@ -1482,7 +1494,7 @@ function drawHead(c,hx,hy,ang,ch,s){
   const my=R*.55;c.strokeStyle=INK;c.lineWidth=3;
   if(s.mode==='ko'){c.beginPath();for(let i=0;i<=6;i++)c.lineTo(-18+i*6,my+(i%2?4:-4));c.stroke();c.fillStyle='#ff8fa3';c.beginPath();c.ellipse(8,my+9,7,9,0,0,Math.PI);c.fill();c.stroke();}
   else if(s.mode==='hurt'||s.mode==='dizzy'){c.fillStyle='#fff';rr(c,-20,my-9,40,18,7);c.fill();c.stroke();c.lineWidth=2;c.beginPath();for(let i=-12;i<=12;i+=8){c.moveTo(i,my-9);c.lineTo(i,my+9);}c.moveTo(-20,my);c.lineTo(20,my);c.stroke();}
-  else if(s.talk>0||s.taunt){const o=s.talk||.6;c.fillStyle='#5a1420';c.beginPath();c.ellipse(0,my,ch.face==='pout'?12:17,5+11*o,0,0,7);c.fill();c.stroke();
+  else if(s.taunt&&!s.talk){const o=.6;c.fillStyle='#5a1420';c.beginPath();c.ellipse(0,my,ch.face==='pout'?12:17,5+11*o,0,0,7);c.fill();c.stroke();
     c.fillStyle='#fff';c.fillRect(-9,my-4-9*o,18,4);c.fillStyle='#e86c7c';c.beginPath();c.ellipse(0,my+4+7*o,8,4,0,0,7);c.fill();}
   else if(ch.face==='pout'){c.fillStyle='#d27a66';c.beginPath();c.ellipse(0,my,13,8,0,0,7);c.fill();c.stroke();c.fillStyle='#5a1420';c.beginPath();c.ellipse(0,my,6,3,0,0,7);c.fill();
     c.strokeStyle=shade(ch.skin2,.8);c.lineWidth=2;c.beginPath();c.arc(0,my+20,5,.3,Math.PI-.3);c.stroke();}
@@ -1604,18 +1616,26 @@ function drawFX(){
 }
 // On-screen priority: weak-spot ring > tactical message > speech bubble > impact word (KA-BOOM...).
 const SFONT=(z)=>'800 '+z+'px system-ui,-apple-system,sans-serif';
-let VIEW={l:0,r:0},SBOX=null;
+let VIEW={l:0,r:0,t:0,b:0,hud:null},SBOX=null;
+const comboU=()=>Math.min(cv.width/400,dpr*Math.min(1,Math.max(.8,cv.height/dpr/200))),comboY=u=>Math.max(cv.height*.075,28*u),comboShown=()=>G.combo>1&&G.t-G.lastHit<comboWin()&&MODE!=='junk'&&G.kz<=.02; // the combo label keeps its size and stays inside a low, wide screen
 function ringBox(){if(!ST||ST.phase!=='open')return null;const r=30/scale+14;return{x:ST.x-r,y:ST.y-r,w:2*r,h:2*r};}
 function hitBox(a,b,p=4){return!!a&&!!b&&a.x<b.x+b.w+p&&b.x<a.x+a.w+p&&a.y<b.y+b.h+p&&b.y<a.y+a.h+p;}
 function layoutSpeech(){
   const s=G.speech;SBOX=null;if(!s||LV&&LV.pilot&&PZ&&PZ.phase==='aim'&&!PZ.aiming&&!SAVE.seen.pzaim)return;const h=B.head,c=ctx,avail=VIEW.r-VIEW.l-24;c.save();
-  if(!s.lay||s.lay.av!==(avail|0)){let z=19,lines;const wd=t=>c.measureText(t).width;
-    for(;;z--){c.font=SFONT(z);const mx=avail-28;lines=[s.text];if(wd(s.text)>Math.min(mx,290)){const q=s.text.split(' ');let best=1e9;for(let i=1;i<q.length;i++){const a=q.slice(0,i).join(' '),b=q.slice(i).join(' '),m=Math.max(wd(a),wd(b));if(m<best){best=m;lines=[a,b];}}}
-      if(z<=12||Math.max(...lines.map(wd))<=mx)break;}
-    s.lay={av:avail|0,z,lines,w:Math.max(...lines.map(wd))+28,h:lines.length>1?2*(z+4)+14:40};}
-  c.restore();const L=s.lay,x=Math.min(Math.max(h.x-L.w/2,VIEW.l+12),VIEW.r-12-L.w),up=h.y-CH.R-52-L.h,dn=h.y+CH.R+26,rg=ringBox();
-  const box=y=>({x,y,w:L.w,h:L.h}),ok=y=>y>=6&&y+L.h<HV-6&&!hitBox(box(y),rg);
-  let y=[up,dn].concat(rg?[rg.y-L.h-8,rg.y+rg.h+8]:[]).find(ok);if(y==null)y=up>=6?up:dn;SBOX=Object.assign(box(y),{below:y>h.y});}
+  // letters keep a readable size on the phone itself: 16 px wanted, never under 13 px, whatever the camera zoom
+  if(!s.lay||s.lay.av!==(avail|0)||s.lay.k!==scale){const z0=Math.max(19,(HV*scale<200?14:16)/scale),zm=Math.min(z0,Math.max(12,13/scale));let z=z0,lines;const wd=t=>c.measureText(t).width,mx=avail-28,wrap=t=>{if(wd(t)<=Math.min(mx,(W>HV*1.5?24:15)*z))return[t];const q=t.split(' ');let best=1e9,r=[t];for(let i=1;i<q.length;i++){const a=q.slice(0,i).join(' '),b=q.slice(i).join(' '),m=Math.max(wd(a),wd(b));if(m<best){best=m;r=[a,b];}}return r;};
+    for(;;z=Math.max(zm,z-1)){c.font=SFONT(z);lines=wrap(s.text).concat(s.two?wrap(s.two):[]);if(z<=zm||Math.max(...lines.map(wd))<=mx)break;}
+    s.lay={av:avail|0,k:scale,z,lines,w:Math.max(...lines.map(wd))+28,h:lines.length>1?lines.length*(z*1.2)+14:z+21};}
+  c.restore();const L=s.lay,rg=ringBox(),F=faceBox(),R=CH.R,cx=x=>Math.min(Math.max(x,VIEW.l+12),VIEW.r-12-L.w),cy=y=>Math.min(Math.max(y,VIEW.t+6),VIEW.b-6-L.h),hud=VIEW.hud;
+  // above, below or beside the head: never on the face, off things still to be smashed when there is a choice, and no needless side changes
+  const T=(G.brk||[]).filter(b=>!b.broken&&!b.back&&b.x>VIEW.l&&b.x<VIEW.r).map(b=>[b.x,FLOOR-b.h/2]),my=h.y-L.h/2;let pick=null;
+  for(const [n,x,y,base]of[['up',h.x-L.w/2,h.y-R-52-L.h,0],['r',h.x+R+34,my-R,.6],['l',h.x-R-34-L.w,my-R,.6],['dn',h.x-L.w/2,h.y+R+26,1.2],['uh',h.x-L.w/2,hud?hud.y+hud.h+8:-1e4,hud?.4:999]]){const b={x:cx(x),y:cy(y),w:L.w,h:L.h};
+    const v=base+(s.side&&s.side!==n?1:0)+(hitBox(b,F,8)?100:0)+(rg&&hitBox(b,rg)?60:0)+(hitBox(b,hud)?30:0)+4*T.filter(t=>t[0]>b.x&&t[0]<b.x+b.w&&t[1]>b.y&&t[1]<b.y+b.h).length;if(!pick||v<pick.v)pick={n,b,v};}
+  s.side=pick.n==='uh'?'up':pick.n;const x=pick.b.x,y=pick.b.y;
+  // glide after the head, so the words can be read while the body is being thrown around
+  const sx=x-CAM,dt=s.lt==null?9:Math.min(.1,Math.max(0,G.t-s.lt)),k=1-Math.exp(-dt*7);s.lt=G.t;s.gx=s.gx==null?sx:s.gx+(sx-s.gx)*k;s.gy=s.gy==null?y:s.gy+(y-s.gy)*k;
+  const g={x:cx(s.gx+CAM),y:cy(s.gy),w:L.w,h:L.h};if(hitBox(g,F)||hitBox(g,rg)||hitBox(g,hud)){g.x=x;g.y=y;s.gx=sx;s.gy=y;}
+  SBOX=Object.assign(g,{below:g.y>h.y});}
 // where a word may go this frame; impact words give way, messages step aside
 // eyes and mouth of the tilted head
 function faceBox(){const a=headAng(),d=HW()*.5,x=B.neck.x+Math.sin(a)*d,y=B.neck.y-Math.cos(a)*d,r=HW()*.36;return{x:x-r,y:y-r,w:r*2,h:r*2};}
@@ -1644,17 +1664,17 @@ function drawSpeech(){
   const pop=Math.min(1,s.t/.12);c.globalAlpha=s.t>s.life-.25?Math.max(0,(s.life-s.t)/.25):1;
   c.translate(bx+w/2,by+bh/2);c.scale(pop,pop);c.translate(-(bx+w/2),-(by+bh/2));
   c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;rr(c,bx,by,w,bh,14);c.fill();c.stroke();
-  const tx=Math.min(Math.max(h.x,bx+18),bx+w-18);c.beginPath();
-  if(SBOX.below){c.moveTo(tx-8,by+1);c.lineTo(tx+2,by-16);c.lineTo(tx+10,by+1);}else{c.moveTo(tx-8,by+bh-1);c.lineTo(tx+2,by+bh+16);c.lineTo(tx+10,by+bh-1);}
+  const tx=Math.min(Math.max(h.x,bx+18),bx+w-18),ty=Math.min(Math.max(h.y-10,by+16),by+bh-16);c.beginPath();
+  if(h.x<bx-20){c.moveTo(bx+1,ty-8);c.lineTo(bx-16,ty+2);c.lineTo(bx+1,ty+10);}else if(h.x>bx+w+20){c.moveTo(bx+w-1,ty-8);c.lineTo(bx+w+16,ty+2);c.lineTo(bx+w-1,ty+10);}
+  else if(SBOX.below){c.moveTo(tx-8,by+1);c.lineTo(tx+2,by-16);c.lineTo(tx+10,by+1);}else{c.moveTo(tx-8,by+bh-1);c.lineTo(tx+2,by+bh+16);c.lineTo(tx+10,by+bh-1);}
   c.fill();c.stroke();c.textAlign='left';c.textBaseline='middle';
-  L.lines.forEach((ln,n)=>{let x=bx+w/2-c.measureText(ln).width/2;const y=by+bh/2+1+(n-(L.lines.length-1)/2)*(L.z+4),parts=ln.split('#@$%');
-    parts.forEach((p,i)=>{c.fillStyle=INK;c.fillText(p,x,y);x+=c.measureText(p).width;if(i<parts.length-1){c.fillStyle='#e0245e';c.fillText('#@$%',x,y);x+=c.measureText('#@$%').width;}});});
+  L.lines.forEach((ln,n)=>{const x=bx+w/2-c.measureText(ln).width/2;const y=by+bh/2+1+(n-(L.lines.length-1)/2)*(L.z*1.2);c.fillStyle=INK;c.fillText(ln,x,y);});
   c.restore();
 }
 function drawHint(){if(G.hint<=0||G.speech||G.t-G.start<.4||G.wideT>0||G.cd>.6)return;const c=ctx;c.save();c.globalAlpha=.85+.15*Math.sin(G.t*4);c.font='900 20px system-ui,sans-serif';c.textAlign='center';c.lineJoin='round';
   c.lineWidth=6;c.strokeStyle=INK;const wide=W>HV*1.5,y=wide?FLOOR-150:Math.max(36,FLOOR-440),x=CAM+(wide?W*.22:W/2);c.strokeText('Tap to hit! Pick a tool below 👇',x,y);c.fillStyle='#fff';c.fillText('Tap to hit! Pick a tool below 👇',x,y);c.restore();}
 /* ================= LOCAL TEST LOG (stays on this device; exported only by the player) ================= */
-const BUILD='2026-12-25b';
+const BUILD='2026-12-25c';
 const LOG=(()=>{let L;try{L=JSON.parse(localStorage.getItem('pp_log_v1')||'null');}catch(_){L=null;}
   if(!L||!L.sid)L={sid:Math.random().toString(36).slice(2,10),created:Date.now(),events:[]};return L;})();
 let LOG_T0=Date.now(),logSaveT=0;
@@ -1685,8 +1705,10 @@ function render(){
   c.setTransform(scale*dpr*z,0,0,scale*dpr*z,((sx+kdx)*scale+((1-z)*(G.zx-CAM)-z*CAM)*scale)*dpr,((sy+kdy)*scale+(1-z)*G.zy*scale)*dpr);
   const cen=center();
   drawArena(c,ARENA,RW,HV,FLOOR,G.t,(cen.x-RW/2)*.6-CAM*.5,G.flash);
-  drawBreakables();drawHint();drawObjects();drawBody();drawPilot(c);if(G.hide&&!G.hide.b.broken)drawBreakables(G.hide.b);drawGrab();{const a=(1-z)*(G.zx-CAM)+kdx;VIEW={l:Math.max(CAM,CAM-a/z),r:Math.min(CAM+W,CAM+(W-a)/z)};}layoutSpeech();wordBoxes();drawFX();drawST(c);drawArrows();drawSpeech();updateHud();
+  drawBreakables();drawHint();drawObjects();drawBody();drawPilot(c);if(G.hide&&!G.hide.b.broken)drawBreakables(G.hide.b);drawGrab();{const a=(1-z)*(G.zx-CAM)+kdx;const m=c.getTransform(),wy=Y=>(Y-m.f)/m.d,u=comboU(),by=comboY(u),ku=Math.min(cv.width/400,cv.height/500);
+    VIEW={l:Math.max(CAM,CAM-a/z),r:Math.min(CAM+W,CAM+(W-a)/z),t:wy(G.kz>.02?cv.height*.09*G.kz+46*ku:0),b:wy(cv.height*(1-.09*G.kz)),hud:comboShown()?{x:(cv.width/2-63*u-m.e)/m.a,y:wy(by-26*u),w:126*u/m.a,h:38*u/m.d}:null};}layoutSpeech();wordBoxes();drawFX();drawST(c);drawArrows();updateHud();const wm=c.getTransform();
   c.setTransform(1,0,0,1,0,0);const vg=c.createRadialGradient(cv.width/2,cv.height*.45,cv.height*.35,cv.width/2,cv.height*.5,cv.height*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=vg;c.fillRect(0,0,cv.width,cv.height);
+  c.setTransform(wm);drawSpeech();c.setTransform(1,0,0,1,0,0); // after the edge shading, so the balloon stays white
   if(G.kz>.02){const bh=cv.height*.09*G.kz;c.fillStyle='#000';c.fillRect(0,0,cv.width,bh);c.fillRect(0,cv.height-bh,cv.width,bh);
     const u=Math.min(cv.width/400,cv.height/500),y0=bh+8*u;c.globalAlpha=Math.min(1,G.kz*1.4);c.fillStyle='#d62828';c.fillRect(0,y0,cv.width*.34,34*u);c.fillStyle='#fff';c.fillRect(cv.width*.34,y0,cv.width*.66,34*u);
     c.font='900 '+(14*u)+'px system-ui';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('BREAKING',8*u,y0+17*u);c.fillStyle='#14101f';c.font='900 '+(13*u)+'px system-ui';c.fillText((G.koName+' K.O.\'D LIVE').slice(0,30),cv.width*.34+8*u,y0+17*u);c.globalAlpha=1;}
@@ -1694,8 +1716,8 @@ function render(){
   hitsEl.textContent=LV&&LV.type==='gauntlet'&&RT?'Total hits '+(RT.hits+(G.banked?0:G.hits)):'Hits '+G.hits;
   if(G.cd>0){const u=cv.width/400,n=G.cd>.6?String(Math.ceil(G.cd-.6)):'GO!',k=G.cd>.6?(G.cd-.6)%1:G.cd/.6;c.save();c.textAlign='center';c.textBaseline='middle';c.font='900 '+((n==='GO!'?90:120)*u*(1+.25*k))+'px Impact,"Arial Black",sans-serif';c.lineWidth=10*u;c.strokeStyle='#14101f';c.fillStyle=n==='GO!'?'#4cd964':'#ffd23f';c.strokeText(n,cv.width/2,cv.height*.38);c.fillText(n,cv.width/2,cv.height*.38);
     if(CHAL_FR()){const f=CHAL_FR();c.font='900 '+(16*u)+'px system-ui';c.lineWidth=5*u;const t2='BEAT: '+f.d+'/5 · '+f.m+' MISS'+(f.m===1?'':'ES')+' · '+f.t.toFixed(1)+' s';c.strokeText(t2,cv.width/2,cv.height*.5);c.fillStyle='#fff';c.fillText(t2,cv.width/2,cv.height*.5);}c.restore();}
-  {const cw=comboWin(),el=G.t-G.lastHit;if(G.combo>1&&el<cw&&MODE!=='junk'){comboEl.style.visibility='visible';comboEl.textContent='Combo x'+G.combo;
-    const u=cv.width/400,bw=110*u,bx=cv.width/2-bw/2,by=cv.height*.075,f=1-el/cw;c.globalAlpha=.92;c.fillStyle='rgba(20,16,31,.7)';rr(c,bx-6*u,by-24*u,bw+12*u,34*u,8*u);c.fill();
+  {const cw=comboWin(),el=G.t-G.lastHit;if(comboShown()){comboEl.style.visibility='visible';comboEl.textContent='Combo x'+G.combo;
+    const u=comboU(),bw=110*u,bx=cv.width/2-bw/2,by=comboY(u),f=1-el/cw;c.globalAlpha=.92;c.fillStyle='rgba(20,16,31,.7)';rr(c,bx-6*u,by-24*u,bw+12*u,34*u,8*u);c.fill();
     c.font='900 '+(15*u)+'px system-ui';c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#ffd23f';c.fillText('COMBO '+G.combo+'×'+(LV&&LV.type==='combo'?' / '+((RT&&RT.comboHold)||LV.n)+'×':''),cv.width/2,by-6*u);
     c.fillStyle='#3a3060';c.fillRect(bx,by,bw,5*u);c.fillStyle=f<.3?'#ff6b6b':'#4cd964';c.fillRect(bx,by,bw*f,5*u);c.globalAlpha=1;c.textAlign='left';}else comboEl.style.visibility='hidden';
     if(G.combo>=3&&el>=cw&&!G.comboLost&&!G.over&&MODE!=='junk'){G.comboLost=1;FX.push({k:'word',text:'COMBO DROPPED: TOO SLOW',x:CAM+W/2,y:Math.max(B.head.y-CH.R-110,70)+40,t:0,life:1,rot:0,col:'#ff6b6b',small:1});}}
@@ -1739,7 +1761,7 @@ function use(w){ac();G.look=w;if(G.over||G.t-G.start<.4||G.cd>.6)return;
   if(tool!=='grab'){G.cdLen=RECOVERY[tool]||.5;G.readyAt=G.t+G.cdLen;}
   if(LV&&LV.allow&&!LV.allow.includes(allowedKey())){FX.push({k:'word',text:'NOT ALLOWED HERE!',x:w.x,y:w.y,t:0,life:.7,rot:0,col:'#ff6b6b',small:1});return;}
   noteUse(allowedKey());if(RT)RT.lastKey=allowedKey();
-  if(tool==='grab'){const p=nearest(w.x,w.y,110,1);if(p){G.camHold=0;grab={p,x:w.x,y:w.y-45,sx:w.x,sy:w.y};G.ctrl=0;G.stun=Math.max(G.stun,.3);G.taunt=0;G.hint=0;SFX.pop();say(['Hey! Put me down!','Unhand me!','Let go of the suit!','Not the jacket!']);}else{FX.push({k:'word',text:'GRAB THEM!',x:w.x,y:w.y,t:0,life:.6,rot:0,col:'#ddd',small:1});}return;}
+  if(tool==='grab'){const p=nearest(w.x,w.y,110,1);if(p){G.camHold=0;grab={p,x:w.x,y:w.y-45,sx:w.x,sy:w.y};G.ctrl=0;G.stun=Math.max(G.stun,.3);G.taunt=0;G.hint=0;SFX.pop();joke('grab',Math.random()<.5?'Hey! Put me down!':'Let go of the suit!',{low:1});}else{FX.push({k:'word',text:'GRAB THEM!',x:w.x,y:w.y,t:0,life:.6,rot:0,col:'#ddd',small:1});}return;}
   if(tool==='throw'){if(!throwOnly())$('#throwbar').classList.add('hide');return ITEM==='slipper'?throwSlipper(w):throwItem(w,ITEM);}
   if(tool==='slipper')return throwSlipper(w);if(tool==='tv')return dropTV(w);strike(w,tool);}
 let PAN=null;
@@ -1956,7 +1978,7 @@ function objHud(){const l=LV;if(!l||!RT)return'';const tl=l.time?Math.max(0,l.ti
   return l.name.toUpperCase()+(tx?' — '+tx:'')+T;}
 function quickHud(){if(!RT||LV)return'';const p4=SAVE.pb4&&SAVE.pb4[CID()+'|'+ARENA],n=Object.keys(RT.hitW).length;const pb=SAVE.pb&&SAVE.pb[CID()+'|'+ARENA];const t=((RT.endT!=null?RT.endT:G.t)-RT.start);return'QUICK PLAY · '+t.toFixed(1)+' s'+(p4&&n>=2?' · 4-TOOL PB '+p4.toFixed(1)+' s':pb?' · PB '+pb.toFixed(1)+' s':'')+' · Tools '+n+'/4';}
 function itemHit(it){if(!RT||RT.done)return;RT.itemSet=RT.itemSet||{};RT.itemSet[it]=1;
-  if(LV&&LV.type==='hits'&&FOOD.includes(it)){if(RT.req&&it===RT.req){RT.reqDone=it;RT.req=null;FX.push({k:'word',text:'CROWD GOES WILD!',x:CAM+W/2,y:130,t:0,life:1.4,rot:-.06,col:'#ffd23f'});say(['Not the '+ITEM_NAME[it].toLowerCase()+'!','Who ordered that?!']);SFX.pop();}
+  if(LV&&LV.type==='hits'&&FOOD.includes(it)){if(RT.req&&it===RT.req){RT.reqDone=it;RT.req=null;FX.push({k:'word',text:'CROWD GOES WILD!',x:CAM+W/2,y:130,t:0,life:1.4,rot:-.06,col:'#ffd23f'});joke('order','Who ordered that?!');SFX.pop();}
     else if(!RT.reqDone&&!RT.req&&(G.itemHits||0)>=1){const opt=FOOD.filter(f=>f!==it&&!(RT.itemSet&&RT.itemSet[f]));const q=opt.length?opt[0]:FOOD.find(f=>f!==it);RT.req=q;FX.push({k:'word',text:'CROWD: "WE WANT '+ITEM_NAME[q].toUpperCase()+'!"',x:CAM+W/2,y:110,t:0,life:2.2,rot:0,col:'#7cf',small:1});}}if(it==='pie')RT.pies=(RT.pies||0)+1;RT.seq.push(it);
   if(LV&&LV.type==='order'&&FOOD.includes(it)){RT.oi=RT.oi||0;if(it===LV.seq[RT.oi]){RT.oi++;FX.push({k:'word',text:'✓ '+RT.oi+'/'+LV.seq.length,x:B.head.x,y:Math.max(B.head.y-CH.R-50,80),t:0,life:.7,rot:0,col:'#7CFC9A',small:1});if(RT.oi>=LV.seq.length)winSoon(400);}
     else FX.push({k:'word',text:'WRONG ORDER!',x:B.head.x,y:Math.max(B.head.y-CH.R-50,80),t:0,life:.8,rot:0,col:'#ff6b6b',small:1});}
@@ -2011,7 +2033,7 @@ const nextStreak=day=>{const y=dailyDay(shiftDay(day,-1));return(y.bonus?y.strea
 function dailyMigrate(){const D=SAVE.daily;if(D.v===3)return;
   if(D.v!==2&&D.date===today()&&(D.done||[]).length)D.old=D.date; // claimed today under the first calendar: finish the day with that list
   const L=D.log={},put=(day,done)=>{if(!day||!done||!done.length)return;const ms=dailyMissions(day);(L[day]||(L[day]={done:[]})).done=done.map(x=>/^d\d$/.test(x)?(ms[+x[1]]||{}).k:x.split('|')[1]).filter(Boolean);};
-  if(D.last)for(let n=Math.min(D.streak||0,60);n>=1;n--)L[shiftDay(D.last,n-(D.streak||0))]={done:[],bonus:streakPay(n),streak:n,full:1};
+  if(D.last){const S=D.streak||0;for(let i=Math.min(S,60)-1;i>=0;i--)L[shiftDay(D.last,-i)]={done:[],bonus:streakPay(S-i),streak:S-i,full:1};} // the newest 60 days, with their real streak numbers
   if(D.prev)put(D.prev.date,D.prev.done);put(D.date,D.done);
   D.v=3;delete D.date;delete D.done;delete D.prev;D.streak=0;persist();}
 function dailyState(){dailyMigrate();const day=today(),d=dailyDay(day),ms=dailyMissions(day),has=k=>!!d.full||d.done.includes(k),n=nextStreak(day);
@@ -2165,7 +2187,7 @@ function showNews(kind,c,goals,stars,pay){const win=kind!=='timeout',[h,sub]=LV&
   const el=$('#result'),nextLv=nextLevel(),lvMode=MODE==='campaign'||MODE==='daily'||MODE==='junk';
   const fail=!win&&LV&&!c.chal?failText(c)+(goals.length>1?' Bonus stars unlock after a clear.':''):'';const ms=myStamp(),pbv=SAVE.pb&&SAVE.pb[LV?LV.id:CID()+'|'+ARENA];
   el.innerHTML=`<div class="rcard news"><div class="art"><div class="mast">THE DAILY PUNCH</div><div class="dline"><span>${new Date().toDateString().toUpperCase()}</span>${KI('stamp_parody')?`<img class="pimg" src="${KI('stamp_parody')}" alt="Parody">`:'<b>PARODY</b>'}</div>
-   ${LV&&LV.pilot&&PZ?`<div class="pzline ${PZ.cams>=2?'w':''}">${PZ.cams}/2 cameras${pzGroup()==='b'&&PZ.cams>=2?' · '+Object.keys(SAVE.pz.found).length+'/2 headlines':''}</div>`:''}${win&&KI('stamp_breaking')?`<img class="bnimg" src="${KI('stamp_breaking')}" alt="Breaking news">`:`<div class="bn">${win?'BREAKING NEWS':'TIME\'S UP'}</div>`}<div class="hl"></div><div class="sb"></div>${pay.close>pay.open?`<div class="netv">+${pay.close-pay.open} VOTES</div>`:''}${c.chal?`<div class="chalwin ${c.chal.v.r>0?'w':c.chal.v.r<0?'l':'d'}">${c.chal.v.r>0?'YOU WIN':c.chal.v.r<0?'FRIEND WINS':'DRAW'}</div><div class="chalvs"><div class="me"><b>YOU</b>${chalShort(c.chal.me)}</div><div><b>FRIEND</b>${chalShort(c.chal.fr)}</div></div>`:''}${c.apr&&win?`<div class="aprl">Approval ${c.apr[0]===c.apr[1]?c.apr[1]+'%':c.apr[0]+'% → '+c.apr[1]+'%'}${nextLv?' · Next up: '+nextLv.name:''}</div>`:''}
+   ${LV&&LV.pilot&&PZ?`<div class="pzline ${PZ.cams>=2?'w':''}">${PZ.cams}/2 cameras${pzGroup()==='b'&&PZ.cams>=2?' · '+Object.keys(SAVE.pz.found).length+'/2 headlines':''}</div>`:''}${win&&KI('stamp_breaking')?`<img class="bnimg" src="${KI('stamp_breaking')}" alt="Breaking news">`:`<div class="bn">${win?'BREAKING NEWS':'TIME\'S UP'}</div>`}<div class="hl"></div><div class="sb"></div>${G.koQuote&&!/["“]/.test(sub)&&!(LV&&LV.pilot)?'<div class="koq"></div>':''}${pay.close>pay.open?`<div class="netv">+${pay.close-pay.open} VOTES</div>`:''}${c.chal?`<div class="chalwin ${c.chal.v.r>0?'w':c.chal.v.r<0?'l':'d'}">${c.chal.v.r>0?'YOU WIN':c.chal.v.r<0?'FRIEND WINS':'DRAW'}</div><div class="chalvs"><div class="me"><b>YOU</b>${chalShort(c.chal.me)}</div><div><b>FRIEND</b>${chalShort(c.chal.fr)}</div></div>`:''}${c.apr&&win?`<div class="aprl">Approval ${c.apr[0]===c.apr[1]?c.apr[1]+'%':c.apr[0]+'% → '+c.apr[1]+'%'}${nextLv?' · Next up: '+nextLv.name:''}</div>`:''}
    ${fail?`<div class="fail"></div>`:''}
    ${ms&&win&&KI(ms[1])?`<img class="mystamp" src="${KI(ms[1])}" alt="${ms[2]}">`:''}${c.pbNew?'<div class="pbnew">'+(LV&&LV.id==='junkc'?'NEW CHALLENGE BEST!':'NEW PERSONAL BEST!')+'</div>':''}${c.pb4New?'<div class="pbnew">NEW 4-TOOL BEST!</div>':''}${win&&LV&&LV.boss&&KI('moving_truck')?`<img class="truck" src="${KI('moving_truck')}" alt="Moving truck">`:''}
    ${goals.length>=3?`<div class="rstars" role="img" aria-label="${stars} of 3 stars earned">${[1,2,3].map(i=>`<span aria-hidden="true" class="${i<=stars?'on':''}">★</span>`).join('')}${c.bzOk?`<span class="medal on">🏅</span>`:''}</div>`:''}${c.bzPrev?'<div class="medalprev">🏅 Bonus medal already in your collection</div>':''}
@@ -2174,7 +2196,7 @@ function showNews(kind,c,goals,stars,pay){const win=kind!=='timeout',[h,sub]=LV&
    <div class="ledger">${pay.led.map(x=>`<div><span>${x[0]}</span><b>${x[1]?'+'+x[1]:'—'}</b></div>`).join('')}<div class="tot"><span>VOTES</span><b>${pay.open} → ${pay.close}</b></div></div>
    <div class="tnext"></div></div>
    <div class="rbtns">${REC.mime&&MODE!=='tutorial'?`<button id="r-replay" class="${REC.url?'':'wait'}" ${REC.url?'':'disabled'}>▶ WATCH REPLAY</button>`:''}<button id="r-share">${IC('icon_share','📤','bic')} SHARE</button><button id="again">${IC('icon_retry','','bic')} ${LV&&LV.pilot?(PZ&&PZ.cams>=2&&Object.keys(SAVE.pz.found).length<2&&pzGroup()==='b'?'FIND THE OTHER HEADLINE':PZ&&PZ.cams<2?'RETRY':'PLAY AGAIN'):c.chal?'REMATCH':!win?'RETRY NOW':pbv&&!(LV&&LV.pilot)&&!(LV&&LV.type==='smash')&&goals.slice(0,3).every(g=>g[1])?(pb4Of()?'BEAT 4-TOOL '+pb4Of().toFixed(1)+' s':'BEAT '+pbv.toFixed(1)+' s'):'PLAY AGAIN'}</button>${lvMode&&MODE!=='junk'?'<button id="r-goals">REVIEW GOALS</button>':''}${LV&&LV.pilot&&PZ&&PZ.cams>=2?'<button id="r-pzshare">📺 DARE A FRIEND</button>':''}${MODE==='junk'&&!c.chal?'<button id="r-target">CHANGE TARGET</button>':''}${c.chal&&CHAL_N>=2?'<button id="r-switch">🔀 SWITCH IT UP</button>':''}${c.me&&!c.meOK&&!c.chal?'<div class="over60">This round went over 60 seconds. Challenge scores use the 60-second rule.</div><button id="r-60">⏱️ START 60-SECOND RUN</button>':''}${c.me&&c.meOK&&(win||c.chal)?`<button id="r-chal">⚔️ ${c.chal?'CHALLENGE A FRIEND':'CHALLENGE A FRIEND'}</button>`:''}${nextLv&&win?`<button id="r-next">${IC('icon_next','','bic')} NEXT</button>`:''}${win&&LV&&LV.type==='gauntlet'?'<button id="r-trophy">🏆 VIEW TROPHY</button>':''}<button id="newt">${MODE==='quick'?'NEW TARGET':MODE==='campaign'?IC('icon_map','','bic')+' MAP':MODE==='daily'?'DAILY MISSIONS':IC('icon_home','','bic')+' MENU'}</button></div></div>`;
-  el.querySelector('.hl').textContent=h;el.querySelector('.sb').textContent=sub;el.querySelector('.tnext').textContent=LV&&LV.pilot&&PZ?(PZ.hint||(pzGroup()==='a'?'':Object.keys(SAVE.pz.found).length>=2?'You found both headlines ✓':'A different landing spot makes a different headline.')):c.chal?'':tryNext(c,win,goals);if(fail)el.querySelector('.fail').textContent=fail;
+  el.querySelector('.hl').textContent=h;el.querySelector('.sb').textContent=sub;{const q=el.querySelector('.koq');if(q)q.textContent='“'+G.koQuote+'”';}el.querySelector('.tnext').textContent=LV&&LV.pilot&&PZ?(PZ.hint||(pzGroup()==='a'?'':Object.keys(SAVE.pz.found).length>=2?'You found both headlines ✓':'A different landing spot makes a different headline.')):c.chal?'':tryNext(c,win,goals);if(fail)el.querySelector('.fail').textContent=fail;
   if($('#r-pzshare'))$('#r-pzshare').onclick=()=>{logEv('pilot_choice',{c:'share'});const link=SHARE_BASE+'#tv2',text='I took both cameras off air with one TV. Can you?';if(navigator.share)navigator.share({title:'Political Punch',text,url:link}).catch(()=>{});else copyLink(link);};
   $('#again').onclick=()=>{if(LV&&LV.pilot){logEv('pilot_choice',{c:$('#again').textContent.trim().toLowerCase().includes('find')?'find_other':'retry',cams:PZ?PZ.cams:0,found:Object.keys(SAVE.pz.found).length,first:!!(PZ&&PZ.firstFind)});startPilot();return;}if(RT.cfg.ch)startChallenge(RT.cfg.ch);else startRound(RT.cfg);};
   if($('#r-chal'))$('#r-chal').onclick=()=>openChalShare(c.me);
@@ -2230,14 +2252,14 @@ function shareNews2(KS){const cv2=document.createElement('canvas');cv2.width=108
 /* ================= SECOND TAP (shared framework; free play only) ================= */
 // One optional bonus object after a hit: 2.5 s window -> success or miss -> cleanup. Never blocks hits, never counts as a miss.
 const SECOND={
-  trumpet:{img:()=>sprOf(CH)&&sprOf(CH).bill,warn:"Don't touch that.",
+  trumpet:{img:()=>sprOf(CH)&&sprOf(CH).bill,
     start(o){o.live=1;},
-    success(o){o.tx=CAM+46;o.ty=34;o.after=[[.55,()=>{o.cover=1;G.taunt=1.6;G.speechCd=0;say(['Off air? Finally.']);}],[1.9,()=>{o.cover=0;o.slip=1;G.speechCd=0;say(['Still live? Tremendous.']);}],[3.1,()=>stEnd()]];},
-    miss(o){o.tx=(B.shL.x+B.shR.x)/2;o.ty=(B.shL.y+B.hipL.y)/2;o.after=[[.5,()=>{G.speechCd=0;say(['No change.']);}],[1.2,()=>stEnd()]];}}};
+    success(o){o.tx=CAM+46;o.ty=34;o.after=[[.55,()=>{o.cover=1;G.taunt=1.6;joke('air','Off air? Finally.');}],[2.6,()=>{o.cover=0;o.slip=1;punchline('air','Still live? Tremendous.');}],[3.8,()=>stEnd()]];},
+    miss(o){o.tx=(B.shL.x+B.shR.x)/2;o.ty=(B.shL.y+B.hipL.y)/2;o.after=[[.5,()=>{joke('change','No change.');}],[1.2,()=>stEnd()]];}}};
 let ST=null;
 function stOK(){return MODE==='quick'&&!LV&&RT&&!RT.done&&!G.over;}
 function stTry(){const d=SECOND[CID()];if(!d||ST||!stOK()||G.t-(G.stLast||-99)<6)return;
-  const hx=Math.min(Math.max(B.head.x+(B.head.x<CAM+W/2?90:-90),CAM+60),CAM+W-60);ST={d,x:hx,y:Math.min(Math.max(B.head.y-30,130),FLOOR-220),age:0,phase:'open',dur:2.5};G.stLast=G.t;d.start(ST);G.taunt=Math.max(G.taunt,1.2);G.speechCd=0;say([d.warn]);logEv('st_spawn',{ch:CID()});}
+  const hx=Math.min(Math.max(B.head.x+(B.head.x<CAM+W/2?90:-90),CAM+60),CAM+W-60);ST={d,x:hx,y:Math.min(Math.max(B.head.y-30,130),FLOOR-220),age:0,phase:'open',dur:2.5};G.stLast=G.t;d.start(ST);G.taunt=Math.max(G.taunt,1.2);logEv('st_spawn',{ch:CID()});}
 function stTap(w){if(!ST||ST.phase!=='open')return false;const r=30/scale+14;if(Math.hypot(w.x-ST.x,w.y-ST.y)>r)return false;
   ST.phase='success';ST.age=0;ST.fx=ST.x;ST.fy=ST.y;ST.d.success(ST);SFX.pop();logEv('st_hit',{ch:CID()});return true;}
 function stEnd(){ST=null;}
@@ -2261,7 +2283,7 @@ function startPilot(){SAVE.pz=SAVE.pz||{tries:0,found:{}};startRound({mode:'pilo
   const S=RW/2;PZ={S,phase:'aim',aimX:null,aiming:false,tc:0,route:null,cams:0,count:{L:0,R:0},hint:'',charX:S+195,
     mic:{x:S-190,h:150,ang:0,hot:0},L:{x:S-140,h:115,ang:0,dx:0,down:0},R:{x:S+88,h:118,riser:44,ang:0,down:0},sign:{x:S-35,half:82,ang:0},tv:null,glow:SAVE.pz.glow||0};if(SAVE.pz.glow){SAVE.pz.glow=0;persist();}
   const dx=PZ.charX-S;for(const p of P){p.x+=dx;p.px+=dx;}G.rx=PZ.charX;G.camHold=1;G.camT=CAM=pzCamT();FX=FX.filter(f=>f.text!==PILOT_LV.name.toUpperCase());
-  setTimeout(()=>{if(PZ&&PZ.phase==='aim'&&LV&&LV.type==='pilot'){G.speechCd=0;say(["That's my good side."]);}},900);}
+  setTimeout(()=>{if(PZ&&PZ.phase==='aim'&&LV&&LV.type==='pilot'){if(SAVE.seen.pzaim)joke('side',"That's my good side.",{low:1});}},900);}
 function pzCamT(){const lo=PZ.S-250,hi=Math.max(PZ.S+140,Math.min(PZ.S+275,lo+W));return camClamp((lo+hi)/2-W/2);}
 function pzShift(dx){if(!PZ||!dx)return;PZ.S+=dx;PZ.charX+=dx;for(const k of ['mic','L','R','sign'])PZ[k].x+=dx;if(PZ.tv)PZ.tv.x+=dx;for(const k of ['cx','dropX'])if(PZ[k]!=null)PZ[k]+=dx;}
 function pzCancelAim(){if(PZ&&PZ.phase==='aim'){PZ.aiming=false;PZ.aimX=null;}}
@@ -2298,7 +2320,7 @@ function pilotEnd(){if(!PZ||PZ.phase==='done')return;PZ.phase='done';const r=PZ.
   const first=c>=2&&!SAVE.pz.found[key];if(c>=2){PZ.firstFind=first;SAVE.pz.found[key]=SAVE.pz.found[key]||Date.now();}
   PZ.hint=c>=2?'':PZ_HINT[r]||'';if(c<2&&(r==='L'||r==='R'))SAVE.pz.glow=1;persist();
   logEv('pilot_drop',{n:SAVE.pz.tries,dx:Math.round(PZ.dropX-PZ.S),zone:PZ.zone,route:r,cams:c,hint:PZ.hint,grp:pzGroup(),found:Object.keys(SAVE.pz.found).join(''),first:!!PZ.firstFind});
-  G.speechCd=0;say([c>=2?(r==='B'?'Is this thing still on?':'Still posing. Nobody can see it.'):c===1?"We're still live?":'Missed me. Again.']);
+  joke('pz'+Math.min(c,2),c>=2?'Still posing. Nobody can see it.':c===1?"We're still live?":'Both cameras caught that.');
   winSoon(1200);}
 function drawPilot(c){if(!PZ||!LV||LV.type!=='pilot')return;const F=FLOOR,cam=IMGOF('press_camera'),camB=IMGOF('press_camera_broken'),mic=IMGOF('mic_stand'),tvI=(RAGE()&&RAGE().tv_big)||(COM()&&COM().tv);
   const drawCam=(o,flipDir)=>{const im=o.down&&camB?camB:cam,w=96;c.save();c.translate(o.x+(o.dx||0),F-(o.riser||0));
