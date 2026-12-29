@@ -2314,7 +2314,7 @@ function persist(){try{localStorage.setItem('pp_lab_save',JSON.stringify(SAVE));
 if(SAVE.settings.sound===false){muted=true;$('#mute').textContent='🔇';}
 const CID=()=>Object.keys(CHARS).find(k=>CHARS[k]===CH);
 const fmtT=t=>t<60?t.toFixed(1)+' s':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),2600);}
+function toast(msg){return;const el=$('#toast');el.textContent=msg;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),2600);}
 function addVotes(n){SAVE.votes+=n;persist();}
 
 /* ---------- star conditions ---------- */
